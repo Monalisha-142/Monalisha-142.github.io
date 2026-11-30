@@ -3,204 +3,883 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inside IKC · Design Audit · S Monalisha</title>
+<title>Inside IKC · Design audit · S Monalisha</title>
+<meta name="description" content="An immersive organisation design audit of Induben Khakhrawala (IKC Foods), from 175 coded statements to three gaps, a business model for 2031 and a five-year roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400..600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
 <style>
-  /* The Design Audit (Inside IKC), under the Design Audit card. The study is still under
-     way, so this page says where it stands: the question, what has been done, and the
-     part that is still taking shape. In the card's colours (Figma "Design Audit back"). */
   :root {
-    --mist: #f4f5f6; --slate: #abafb9; --navy: #374279; --ink: #2b2f45; --muted: #5d6275;
-    --line: rgba(55, 66, 121, .22);
+    --bg: #03070E; --ink: #EAF4FB; --soft: #C4D4E2; --muted: #A9BDCF; --dim: #8FA6BC; --faint: #6F8AA3; --rule: rgba(234, 244, 251, .12);
+    --cyan: #00A7E1; --sky: #3FBEF0; --ice: #7FE0FF; --navy: #0B2545; --cobalt: #0474BA; --deep: #0A3F88;
+    --pad: 112px; --bar: 57.6px;
   }
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  html, body { margin: 0; }
-  body {
-    min-height: 100vh; color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif;
-    background: linear-gradient(180deg, #dfe2e8 0, var(--mist) 70vh) var(--mist);
-  }
-  a { color: inherit; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font: 400 16px/1.6 'Lato', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  .h, h1, h2, h3 { font-family: 'Outfit', 'Lato', sans-serif; }
 
-  /* the bar: back to all projects, as on the other case studies */
-  .bar { position: fixed; inset: 0 0 auto 0; z-index: 10; height: 57.6px; display: flex; align-items: center; padding: 0 36px;
-    background: rgba(244, 245, 246, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--line); }
-  .home { display: flex; align-items: center; gap: 12.6px; text-decoration: none; }
+  /* ---------- the bar (same structure as the other case studies, in IKC blue) ---------- */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; height: var(--bar); z-index: 20; display: flex; align-items: center; gap: 19.8px; padding: 0 36px;
+    background: linear-gradient(90deg, rgba(10, 84, 184, .96), rgba(9, 69, 153, .96) 55%, rgba(8, 51, 117, .96));
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 1px 0 rgba(255, 255, 255, .14);
+  }
+  .home { display: flex; align-items: center; gap: 12.6px; flex-shrink: 0; }
   .mono { width: 36px; height: 20.7px; overflow: visible; }
-  .mono path { fill: none; stroke: var(--navy); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
-  .home .sep { width: 1px; height: 16px; background: var(--line); }
-  .back { font-size: 10.8px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
-  .home:hover .back, .home:focus-visible .back { color: var(--ink); }
-  .bar .status { margin-left: auto; font: 500 11px/1 'Afacad', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 9px; }
-  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--navy); animation: pulse 2.2s ease-in-out infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(55, 66, 121, .35); } 60% { opacity: .55; box-shadow: 0 0 0 7px rgba(55, 66, 121, 0); } }
+  .mono path { fill: none; stroke: #FFFFFF; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+  .home .sep { width: 1px; height: 16px; background: rgba(255, 255, 255, .35); }
+  .back { font: 700 10.8px/1 'Lato', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #FFFFFF; transition: opacity .25s; }
+  .back:hover, .back:focus-visible { opacity: .75; }
+  .progress { position: absolute; left: 0; bottom: 0; height: 1.4px; width: 100%; background: var(--ice); transform-origin: 0 50%; transform: scaleX(0); }
+  .o1 nav { margin-left: auto; }
+  .chapters { position: relative; display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  .chapters a { display: block; padding: 7px 0; font: 700 10.8px/1 'Lato', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .72); transition: color .25s; white-space: nowrap; }
+  .chapters a:hover, .chapters a:focus-visible, .chapters a[aria-current="true"] { color: #FFFFFF; }
+  .chapters .mark { position: absolute; bottom: 2px; left: 0; height: 1.5px; width: 0; background: var(--ice); transition: left .45s cubic-bezier(.3, .7, .2, 1), width .45s cubic-bezier(.3, .7, .2, 1), opacity .3s; opacity: 0; }
+  @media (max-width: 1180px) and (min-width: 761px) { .chapters { gap: 12px; } .chapters a { letter-spacing: .07em; } }
+  @media (max-width: 980px) and (min-width: 761px) { .o1 .home .sep, .o1 .home .back { display: none; } .chapters { gap: 9px; } .chapters a { font-size: 10px; letter-spacing: .04em; } }
+  .o4, .sheet { display: none; }
 
-  main { max-width: 1160px; margin: 0 auto; padding: 128px 48px 96px; }
+  /* ---------- page furniture ---------- */
+  section { position: relative; padding: 150px var(--pad); }
+  section[id] { scroll-margin-top: calc(var(--bar) - 1px); }
+  .wrap { max-width: 1216px; margin: 0 auto; position: relative; }
+  .dark { background: radial-gradient(ellipse 88% 72% at 50% 50%, #03070E 0%, #040C18 52%, #0A2E5C 86%, #0E4A8C 100%); }
+  .band { background: linear-gradient(118deg, #4DB8EE 0%, #1E9BE0 20%, #0474BA 55%, #0A3F88 100%); }
+  .k { margin: 0; font: 700 13px/1.3 'Lato', sans-serif; letter-spacing: 3.2px; text-transform: uppercase; color: var(--cyan); }
+  .band .k { color: var(--navy); }
+  .h2 { margin: 18px 0 0; font: 300 52px/1.08 'Outfit', sans-serif; letter-spacing: -.5px; color: #FFFFFF; }
+  .h2 b { font-weight: 800; } .h2 em { font-style: normal; font-weight: 600; color: var(--sky); }
+  .band .h2 em { color: var(--navy); font-weight: 700; }
+  .lede { margin: 20px 0 0; max-width: 640px; font: 400 18px/1.6 'Lato', sans-serif; color: var(--muted); }
+  .band .lede { color: rgba(255, 255, 255, .9); }
+  .hint { font: italic 300 14px/1.4 'Lato', sans-serif; color: #5FC8F2; }
+  .band .hint { color: rgba(255, 255, 255, .92); }
+  .small { font: 700 11px/1.3 'Lato', sans-serif; letter-spacing: 2.4px; text-transform: uppercase; color: var(--faint); }
+  .band .small { color: rgba(255, 255, 255, .8); }
+  .fade { transition: opacity .45s ease; }
 
-  /* the opening: the study, its question and the picture */
-  .open { max-width: 760px; }   /* the opening: words only, no picture */
-  .kicker { margin: 0 0 22px; font: 500 13px/1 'Afacad', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--navy); }
-  h1 { margin: 0; font: 300 clamp(48px, 6.4vw, 84px)/1 'Jost', sans-serif; letter-spacing: -.01em; }
-  .sub { margin: 14px 0 0; font: 400 18px/1.45 'Jost', sans-serif; color: var(--muted); }
-  .question { margin: 40px 0 0; padding-left: 20px; border-left: 2px solid var(--navy); font: 400 clamp(20px, 2vw, 25px)/1.35 'Jost', sans-serif; }
-  .lede { margin: 22px 0 0; max-width: 34em; font-size: 16px; line-height: 1.65; color: var(--muted); }
+  /* scaled stages: drawn at 1216 wide, scaled down to fit narrower screens */
+  .scale { position: relative; width: 100%; }
+  .stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 
-  /* the line: where the study stands */
-  .now { margin: 112px 0 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; align-items: start; }
-  .now .label { font: 500 13px/1.6 'Afacad', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--navy); padding-top: 10px; }
-  .now .label small { display: block; letter-spacing: .1em; color: var(--muted); font-weight: 400; }
-  .now p { margin: 0; font: 300 clamp(28px, 3.4vw, 44px)/1.22 'Jost', sans-serif; max-width: 21em; }
-  .now p em { font-style: normal; color: var(--navy); }
-
-  /* the three stages, as a thread: two done, the last still being worked */
-  .stages { margin: 96px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
-  .stages::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1.5px; background: var(--line); }
-  .stages::after { content: ""; position: absolute; left: 0; top: 7px; height: 1.5px; width: 0; background: var(--navy); animation: thread 2.4s cubic-bezier(.3, .7, .2, 1) .3s forwards; }
-  @keyframes thread { to { width: 78%; } }
-  .stages li { position: relative; padding: 34px 32px 0 0; }
-  .stages li::before { content: ""; position: absolute; left: 0; top: 0; width: 15px; height: 15px; box-sizing: border-box; border-radius: 50%; background: var(--navy); border: 1.5px solid var(--navy); }
-  .stages li.going::before { background: var(--mist); animation: pulse 2.2s ease-in-out infinite; }
-  .stages .step { font: 500 12px/1 'Afacad', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-  .stages h2 { margin: 10px 0 0; font: 400 26px/1.2 'Jost', sans-serif; }
-  .stages p { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 22em; }
-  .stages .tag { display: inline-block; margin-top: 14px; font: 500 12px/1 'Afacad', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
-
-  /* the fieldwork so far, in numbers */
-  .counts { margin: 96px 0 0; padding: 40px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-  .counts div { font-size: 14px; line-height: 1.5; color: var(--muted); }
-  .counts b { display: block; font: 300 52px/1 'Jost', sans-serif; color: var(--ink); margin-bottom: 10px; }
-
-
-
-  /* close: who, and how to reach me */
-  .close { margin: 112px 0 0; padding-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 72px; align-items: end; }
-  .team { margin: 0; display: grid; gap: 22px; max-width: 640px; }
-  .team div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
-  .team dt { font: 500 12px/1.9 'Afacad', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--navy); }
-  .team dd { margin: 0; font-size: 15px; line-height: 1.7; color: var(--ink); }
-  .team .bar-sep { margin: 0 8px; color: var(--slate); }
-
-  .reach { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-  .reach .mail { font: 400 14px/1 'DM Sans', sans-serif; color: var(--muted); }
-  .reach .copied { margin-left: 8px; color: var(--navy); }
-  .reach a { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; text-decoration: none;
-    font: 500 14px/1 'DM Sans', sans-serif; transition: background .25s, color .25s, border-color .25s; }
-  .reach .primary { background: var(--navy); color: #fff; border: 1px solid var(--navy); }
-  .reach .primary:hover, .reach .primary:focus-visible { background: var(--ink); }
-
-
-  .stamp { margin: 64px 0 0; font: 400 12px/1 'Afacad', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-
-  /* coming in: each part rises once as it reaches the screen */
-  .rise { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
-  .rise.in { opacity: 1; transform: none; }
-
-  @media (max-width: 860px) {
-    main { padding: 104px 22px 72px; }
-    .bar { padding: 0 16px; height: 54px; }
-    .bar .status { font-size: 10px; }
-    .close { grid-template-columns: 1fr; }
-    .reach { align-items: flex-start; }
-    .team div { grid-template-columns: 1fr; gap: 4px; }
-    .now { grid-template-columns: 1fr; gap: 14px; margin-top: 80px; }
-    .now .label { padding-top: 0; }
-    .stages { grid-template-columns: 1fr; gap: 36px; padding-left: 28px; margin-top: 72px; }
-    .stages::before, .stages::after { left: 7px; right: auto; top: 0; bottom: 0; width: 1.5px; height: auto; }
-    .stages::after { height: 0; bottom: auto; animation-name: thread-down; }
-    @keyframes thread-down { to { height: 74%; } }
-    .stages li { padding: 0; }
-    .stages li::before { left: -28px; }
-    .counts { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; margin-top: 72px; }
-    .counts b { font-size: 42px; }
-    .close { margin-top: 80px; }
+  /* ---------- landing ---------- */
+  .landing {
+    position: relative; height: calc(780px + var(--bar)); padding: 0; overflow: hidden;
+    background:
+      radial-gradient(ellipse 55% 60% at 88% 8%, rgba(34, 169, 234, .35), rgba(34, 169, 234, 0) 70%),
+      radial-gradient(ellipse 50% 55% at 8% 96%, rgba(0, 167, 225, .3), rgba(0, 167, 225, 0) 70%),
+      linear-gradient(135deg, #0A5BC4 0%, #083C8C 55%, #0B2545 100%);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .rise { opacity: 1; transform: none; transition: none; }
-    .pulse, .stages li.going::before { animation: none; }
-    .stages::after { animation: none; width: 78%; }
+  .landing .in { position: absolute; left: 0; right: 0; top: var(--bar); height: 780px; max-width: 1440px; margin: 0 auto; }
+  .landing .photo { position: absolute; left: 31.25%; right: 0; top: 72px; height: 611px; background: url(design-audit/landing-photo.jpg) center 40% / cover no-repeat; }
+  .landing .over { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 61, 140, 1) 0%, rgba(8, 61, 153, .93) 42%, rgba(8, 77, 168, .35) 70%, rgba(5, 51, 128, .12) 100%); }
+  .landing .logo { position: absolute; right: 33px; top: 13px; width: 52px; height: 52px; }
+  .landing .txt { position: absolute; left: 111px; top: 72px; width: 640px; }
+  .landing .kick { margin: 0; font: 700 13px/1 'Lato', sans-serif; letter-spacing: 3.2px; text-transform: uppercase; color: var(--ice); }
+  .landing h1 { margin: 22px 0 0; font: 600 104px/.95 'Outfit', sans-serif; letter-spacing: -2px; color: #FFFFFF; }
+  .landing .sub { margin: 26px 0 0; font: 300 46px/1.1 'Outfit', sans-serif; color: #FFFFFF; }
+  .landing .sub b { font-weight: 700; color: var(--ice); }
+  .landing .desc { margin: 36px 0 0; width: 560px; font: 400 19px/1.6 'Lato', sans-serif; color: rgba(255, 255, 255, .92); }
+  .landing .meta { margin-top: 44px; padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, .6); font: 400 15px/28px 'Lato', sans-serif; color: rgba(255, 255, 255, .9); }
+  .landing .meta b { font-weight: 700; color: #FFFFFF; } .landing .meta i { font-style: normal; color: rgba(255, 255, 255, .45); margin: 0 6px; }
+  .landing .tags { margin-top: 74px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .landing .tags span { padding: 9px 18px; border: 1px solid rgba(255, 255, 255, .75); border-radius: 999px; font: 400 14px/1 'Lato', sans-serif; color: #FFFFFF; }
+  .landing .cap { position: absolute; right: 35px; bottom: 37px; font: 700 11px/1 'Lato', sans-serif; letter-spacing: 2.4px; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
+
+  /* key numbers */
+  .stats { padding: 46px var(--pad); background: linear-gradient(90deg, #03070E, #040C18 50%, #03070E); border-bottom: 1px solid var(--rule); }
+  .stats .wrap { display: flex; justify-content: space-between; gap: 24px; }
+  .stat b { display: block; font: 600 46px/1 'Outfit', sans-serif; color: #FFFFFF; letter-spacing: -1px; }
+  .stat b.hi { color: var(--ice); }
+  .stat span { display: block; margin-top: 10px; max-width: 170px; font: 400 14px/1.4 'Lato', sans-serif; color: var(--muted); }
+
+  /* 01 · market dots */
+  .dots { margin-top: 64px; }
+  .dots .top { display: flex; justify-content: flex-end; min-height: 74px; position: relative; }
+  .dots .call { position: absolute; right: 0; top: 0; text-align: right; transition: opacity .35s ease; }
+  .dots .call b { display: block; font: 800 44px/1 'Outfit', sans-serif; color: var(--ice); }
+  .dots .call span { display: block; margin-top: 8px; font: 400 15px/1.4 'Lato', sans-serif; color: var(--muted); }
+  .dots svg { display: block; width: 100%; max-width: 1054px; height: auto; margin-top: 10px; }
+  .dots svg path { transition: opacity .45s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 30px; }
+  .lg { display: flex; align-items: baseline; gap: 10px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(234, 244, 251, .14); font: 400 15px/1.3 'Lato', sans-serif; color: var(--muted); cursor: pointer; transition: border-color .3s, background .3s, opacity .3s; }
+  .lg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .lg b { font: 600 20px/1 'Outfit', sans-serif; color: #FFFFFF; transition: color .3s; }
+  .lg.on { border-color: var(--cyan); background: rgba(4, 116, 186, .28); } .lg.on b { color: var(--ice); }
+  .lg.dim { opacity: .45; }
+  .legend .hint { margin-left: auto; }
+
+  /* core question */
+  .q { display: grid; grid-template-columns: minmax(0, 1fr) 376px; gap: 80px; }
+  .quote { margin: 22px 0 0; font: 300 40px/1.3 'Outfit', sans-serif; color: #FFFFFF; }
+  .quote em { font-style: normal; font-weight: 700; color: var(--navy); }
+  .lens { padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .35); }
+  .lens h4 { margin: 0; display: flex; justify-content: space-between; font: 700 15px/1.3 'Lato', sans-serif; color: #FFFFFF; }
+  .lens h4 span { font: 700 11px/1.3 'Lato', sans-serif; letter-spacing: 2px; color: var(--navy); }
+  .lens p { margin: 8px 0 0; font: 400 14px/1.6 'Lato', sans-serif; color: rgba(255, 255, 255, .88); }
+
+  /* 02 · steps arc */
+  .node { position: absolute; width: 200px; cursor: pointer; }
+  .node b { display: block; font: 700 12px/1 'Lato', sans-serif; letter-spacing: 2px; color: var(--cyan); transition: color .3s; }
+  .node span { display: block; margin-top: 6px; font: 400 18px/1.3 'Outfit', sans-serif; color: #FFFFFF; transition: color .3s; }
+  .node.on b, .node.on span { color: var(--ice); } .node.on span { font-weight: 700; }
+  .steps.picked .node:not(.on) span { color: var(--dim); }
+  .ring { opacity: 0; transition: opacity .35s ease; }
+  .ring.on { opacity: 1; }
+  .centre { position: absolute; left: 358px; top: 258px; width: 500px; text-align: center; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+  .centre.on { opacity: 1; }
+  .centre .num { font: 300 64px/1 'Outfit', sans-serif; color: rgba(127, 224, 255, .5); }
+  .centre h3 { margin: 6px 0 0; font: 700 34px/1.15 'Outfit', sans-serif; color: #FFFFFF; }
+  .centre p { margin: 14px auto 0; width: 430px; font: 400 17px/1.5 'Lato', sans-serif; color: var(--soft); }
+  .field { display: flex; justify-content: space-between; text-align: center; width: 408px; }
+  .field b { display: block; font: 600 56px/1 'Outfit', sans-serif; color: #FFFFFF; }
+  .field span { display: block; margin-top: 8px; width: 120px; font: 400 13px/1.4 'Lato', sans-serif; color: var(--dim); }
+  .phase { margin: 0; font: 700 11px/1 'Lato', sans-serif; letter-spacing: 2.4px; color: #3A5A80; text-transform: uppercase; }
+
+  /* threads */
+  .threads { position: relative; margin-top: 70px; }
+  .threads .labels { position: relative; height: 96px; }
+  .threads .fs { position: absolute; top: 0; width: 200px; }
+  .threads .fs b { display: block; font: 600 48px/1 'Outfit', sans-serif; color: #FFFFFF; }
+  .threads .fs span { display: block; margin-top: 8px; font: 400 14px/1.4 'Lato', sans-serif; color: var(--muted); }
+  .threads .fs.last { width: auto; transform: translateX(-30%); } .threads .fs.last b { color: var(--ice); font-weight: 800; }
+  .threads svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  /* 03 · topics */
+  .bub { position: absolute; border-radius: 50%; border: 1px solid rgba(63, 190, 240, .35); background: rgba(4, 116, 186, .10); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; transition: background .35s, border-color .35s, transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .bub:hover { border-color: rgba(127, 224, 255, .7); }
+  .bub b { font: 600 30px/1 'Outfit', sans-serif; color: #FFFFFF; transition: font-size .35s; }
+  .bub span { margin-top: 6px; width: 80%; font: 400 12px/1.25 'Lato', sans-serif; color: var(--muted); }
+  .bub.on { border-color: transparent; background: radial-gradient(circle at 35% 30%, #22A9EA 0%, #0474BA 55%, #0A3F88 100%); transform: scale(1.04); }
+  .bub.on b { font-size: 52px; font-weight: 800; } .bub.on span { color: #FFFFFF; font-size: 14px; }
+  .bub .halo { position: absolute; inset: -10px; border-radius: 50%; border: 1px solid rgba(63, 190, 240, .5); opacity: 0; transition: opacity .35s; }
+  .bub.on .halo { opacity: 1; }
+  .panel { position: absolute; left: 852px; top: 0; width: 364px; padding-left: 28px; border-left: 1px solid var(--cobalt); }
+  .panel .count { position: absolute; right: 0; top: -6px; font: 300 64px/1 'Outfit', sans-serif; color: rgba(63, 190, 240, .22); }
+  .panel h3 { margin: 14px 0 4px; max-width: 262px; font: 700 28px/1.2 'Outfit', sans-serif; color: #FFFFFF; }
+  .panel .by { margin: 0; font: 400 13px/1.4 'Lato', sans-serif; color: var(--dim); }
+  .qt { padding: 13px 0; border-bottom: 1px solid rgba(234, 244, 251, .1); }
+  .qt p { margin: 0; font: 400 14.5px/1.5 'Lato', sans-serif; color: var(--ink); }
+  .qt span { display: block; margin-top: 6px; font: 700 10.5px/1 'Lato', sans-serif; letter-spacing: 2px; color: var(--cyan); text-transform: uppercase; }
+  .swap { transition: opacity .2s ease; } .swap.out { opacity: 0; }
+
+  /* 04 · contradictions */
+  .crow { display: grid; grid-template-columns: 220px 360px minmax(0, 1fr); align-items: center; margin-top: 56px; }
+  .crow .topic { font: 600 30px/1.1 'Outfit', sans-serif; color: #FFFFFF; }
+  .crow .topic span { display: block; margin-top: 8px; font: 700 11px/1 'Lato', sans-serif; letter-spacing: 2.4px; color: #3A5A80; text-transform: uppercase; }
+  .crow svg { width: 100%; height: auto; }
+  .voice { padding: 6px 0; }
+  .voice p { margin: 0; font: 400 21px/1.4 'Lato', sans-serif; color: var(--ink); }
+  .voice span { display: block; margin-top: 8px; font: 700 11px/1 'Lato', sans-serif; letter-spacing: 2.2px; color: var(--cyan); text-transform: uppercase; }
+  .voice.b p { color: var(--ice); font-weight: 700; }
+  .voice + .voice { margin-top: 26px; }
+
+  /* 05 · insights to gaps */
+  .ins { position: absolute; left: 0; width: 360px; height: 60px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid rgba(255, 255, 255, .25); cursor: pointer; }
+  .ins b { width: 44px; font: 300 30px/1 'Outfit', sans-serif; color: rgba(255, 255, 255, .45); transition: color .35s; }
+  .ins span { font: 400 19px/1.2 'Outfit', sans-serif; color: rgba(255, 255, 255, .75); transition: color .35s; }
+  .ins.on b { color: #FFFFFF; font-weight: 600; } .ins.on span { color: #FFFFFF; font-weight: 700; }
+  .gap { position: absolute; left: 760px; width: 456px; cursor: pointer; }
+  .gap .gn { font: 700 11px/1 'Lato', sans-serif; letter-spacing: 2.4px; color: rgba(11, 37, 69, .75); transition: color .35s; }
+  .gap p { margin: 10px 0 0; width: 340px; font: 300 22px/1.35 'Outfit', sans-serif; color: rgba(255, 255, 255, .8); transition: color .35s; }
+  .gap .big { position: absolute; right: 0; top: 2px; font: 300 64px/1 'Outfit', sans-serif; color: rgba(255, 255, 255, .16); transition: color .35s; }
+  .gap.on .gn { color: var(--navy); } .gap.on p { color: #FFFFFF; font-weight: 600; } .gap.on .big { color: rgba(255, 255, 255, .32); }
+  .tr path { fill: none; stroke: #FFFFFF; transition: stroke-opacity .45s ease, stroke-width .45s ease; }
+  .evline { position: absolute; left: 0; right: 0; top: 520px; height: 1px; background: rgba(255, 255, 255, .3); }
+  .evhead { position: absolute; left: 0; top: 488px; margin: 0; font: 700 11px/1 'Lato', sans-serif; letter-spacing: 2.4px; color: var(--navy); text-transform: uppercase; }
+  .evb { position: absolute; left: 0; right: 0; top: 548px; display: flex; gap: 56px; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+  .evb.on { opacity: 1; }
+  .evs b { display: block; font: 800 44px/1 'Outfit', sans-serif; color: #FFFFFF; }
+  .evs span { display: block; margin-top: 8px; width: 200px; font: 400 14px/1.45 'Lato', sans-serif; color: rgba(255, 255, 255, .88); }
+  .evq { width: 360px; margin-left: auto; }
+  .evq p { margin: 0 0 14px; font: italic 300 18px/1.4 'Lato', sans-serif; color: #FFFFFF; }
+
+  /* 06 · appreciative inquiry */
+  .dlab { position: absolute; width: 180px; cursor: pointer; }
+  .dlab b { display: block; font: 600 26px/1 'Outfit', sans-serif; color: var(--muted); transition: color .35s; }
+  .dlab span { display: block; margin-top: 6px; font: 400 13px/1.45 'Lato', sans-serif; color: var(--dim); }
+  .dlab.on b { color: var(--ice); font-weight: 800; }
+  .seg { fill: none; stroke-linecap: round; transition: stroke-width .45s ease, stroke-opacity .45s ease, stroke .45s ease; }
+  .core { position: absolute; width: 220px; text-align: center; }
+  .core b { display: block; font: 700 12px/1 'Lato', sans-serif; letter-spacing: 2.4px; color: var(--cyan); }
+  .core span { display: block; margin-top: 12px; font: 600 26px/1.35 'Outfit', sans-serif; color: #FFFFFF; }
+  .blk { position: absolute; left: 790px; top: 40px; width: 426px; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+  .blk.on { opacity: 1; pointer-events: auto; }
+  .blk .dq { margin: 16px 0 0; font: 300 28px/1.32 'Outfit', sans-serif; color: #FFFFFF; }
+  .blk .dq em { font-style: normal; font-weight: 600; color: var(--sky); }
+  .blk .note { margin: 30px 0 0; font: italic 300 18px/1.4 'Lato', sans-serif; color: var(--ink); }
+  .blk .note span { display: block; margin-bottom: 8px; font: normal 700 11px/1 'Lato', sans-serif; letter-spacing: 2.4px; color: var(--cyan); text-transform: uppercase; }
+  .blk ul { margin: 26px 0 0; padding: 0; list-style: none; }
+  .blk li { padding: 14px 0; border-top: 1px solid rgba(234, 244, 251, .14); font: 600 19px/1.3 'Outfit', sans-serif; color: #FFFFFF; }
+  .blk li span { display: block; margin-top: 4px; font: 400 14px/1.4 'Lato', sans-serif; color: var(--dim); }
+  .gs { margin-top: 70px; }
+  .gsr { display: grid; grid-template-columns: 420px 70px 380px 1fr; gap: 0 26px; align-items: center; padding: 20px 0; border-top: 1px solid var(--rule); }
+  .gsr:first-child { border-top: 0; }
+  .gsr .a { font: 400 15px/1.5 'Lato', sans-serif; color: var(--dim); }
+  .gsr .arrow { height: 1px; background: var(--cobalt); }
+  .gsr .b { font: 600 18px/1.4 'Outfit', sans-serif; color: #FFFFFF; }
+  .gsr .c { font: 700 14px/1.4 'Lato', sans-serif; color: var(--ice); text-align: right; }
+
+  /* 07 · solutions */
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+  .col { position: relative; padding: 22px 22px 30px; border-top: 1px solid rgba(255, 255, 255, .55); cursor: pointer; transition: background .4s ease, opacity .4s ease, border-color .4s; }
+  .col .n { font: 300 88px/1 'Outfit', sans-serif; color: rgba(255, 255, 255, .32); transition: color .4s; }
+  .col h3 { margin: 8px 0 0; font: 700 30px/1.15 'Outfit', sans-serif; color: #FFFFFF; }
+  .col .pill { position: absolute; right: 22px; top: 30px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px; font: 700 12px/1 'Lato', sans-serif; color: #FFFFFF; }
+  .col ul { margin: 20px 0 0; padding: 0; list-style: none; }
+  .col li { position: relative; padding: 10px 0 10px 22px; font: 400 16px/1.45 'Lato', sans-serif; color: rgba(255, 255, 255, .94); }
+  .col li::before { content: ""; position: absolute; left: 0; top: 18px; width: 8px; height: 8px; border-radius: 50%; border: 1px solid #FFFFFF; }
+  .col .out { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .3); }
+  .col .out b { display: block; margin-top: 8px; font: 800 19px/1.3 'Outfit', sans-serif; color: #FFFFFF; }
+  .cols.picked .col { opacity: .55; }
+  .cols .col.on { opacity: 1; background: rgba(3, 18, 40, .32); border-top: 3px solid #FFFFFF; }
+  .col.on .n { color: #FFFFFF; font-weight: 700; }
+
+  /* 08 · legacy to listing */
+  .toggle { display: flex; align-items: center; gap: 14px; margin-left: auto; flex-shrink: 0; white-space: nowrap; font: 700 12px/1 'Lato', sans-serif; letter-spacing: 2px; color: var(--faint); }
+  .toggle .sw { position: relative; width: 52px; height: 26px; border-radius: 999px; background: var(--cobalt); transition: background .35s; }
+  .toggle .sw i { position: absolute; top: 3px; left: 29px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; transition: left .35s cubic-bezier(.3, .7, .2, 1); }
+  .leg.today .toggle .sw { background: #3A5A80; } .leg.today .toggle .sw i { left: 3px; }
+  .toggle .t1, .toggle .t2 { transition: color .3s; } .leg:not(.today) .toggle .t2, .leg.today .toggle .t1 { color: #FFFFFF; }
+  .leghead { display: flex; align-items: flex-end; gap: 24px; }
+  .lrows { margin-top: 44px; }
+  .colheads, .lrow { display: grid; grid-template-columns: minmax(0, 360px) minmax(140px, 1fr) minmax(0, 396px); gap: 0 40px; }
+  .colheads { padding-bottom: 18px; font: 700 12px/1 'Lato', sans-serif; letter-spacing: 2.4px; text-transform: uppercase; }
+  .colheads span { transition: color .4s; }
+  .lrow { padding: 18px 0 26px; border-top: 1px solid rgba(234, 244, 251, .1); }
+  .lrow .lab { grid-column: 1 / -1; margin-bottom: 10px; font: 700 11px/1 'Lato', sans-serif; letter-spacing: 2.4px; color: #3A5A80; text-transform: uppercase; }
+  .lrow .t b, .lrow .f b { display: block; font: 400 21px/1.2 'Outfit', sans-serif; transition: color .45s, font-weight .45s; }
+  .lrow .t span, .lrow .f span { display: block; margin-top: 6px; font: 400 13px/1.45 'Lato', sans-serif; transition: color .45s; }
+  .bridge { position: relative; align-self: center; height: 2px; background: rgba(234, 244, 251, .14); }
+  .bridge .bar2 { position: absolute; left: 0; top: -2px; height: 6px; border-radius: 3px; width: 12%; background: linear-gradient(90deg, #0A3F88, #0474BA 45%, #7FE0FF); transition: width .7s cubic-bezier(.3, .7, .2, 1); }
+  .bridge .start { position: absolute; left: -5px; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--sky); }
+  .bridge .knot { position: absolute; top: -8px; left: calc(12% - 9px); width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; transition: left .7s cubic-bezier(.3, .7, .2, 1); }
+  .bridge .knot::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(127, 224, 255, .7); opacity: 0; transition: opacity .4s .3s; }
+  .leg:not(.today) .bridge .bar2 { width: 100%; } .leg:not(.today) .bridge .knot { left: calc(100% - 9px); } .leg:not(.today) .bridge .knot::after { opacity: 1; }
+  .leg.today .t b { color: #FFFFFF; font-weight: 700; } .leg.today .t span { color: var(--muted); }
+  .leg.today .f b { color: #5B6B7D; } .leg.today .f span { color: #3A4A5D; }
+  .leg:not(.today) .t b { color: var(--faint); } .leg:not(.today) .t span { color: #4A5B6E; }
+  .leg:not(.today) .f b { color: #FFFFFF; font-weight: 700; } .leg:not(.today) .f span { color: var(--muted); }
+  .leg.today .colheads .c1, .leg:not(.today) .colheads .c3 { color: var(--ice); }
+  .leg.today .colheads .c3, .leg:not(.today) .colheads .c1 { color: #3A5A80; }
+
+  /* 09 · roadmap */
+  .tabs { position: absolute; right: 0; top: 0; display: flex; gap: 8px; }
+  .tabs button { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .45); font: 700 13px/1 'Lato', sans-serif; color: rgba(255, 255, 255, .85); transition: background .3s, color .3s, border-color .3s; }
+  .tabs button.on { background: #FFFFFF; color: var(--deep); border-color: #FFFFFF; }
+  .track { position: absolute; left: 0; top: 8px; font: 700 11px/1 'Lato', sans-serif; letter-spacing: 2.4px; color: rgba(255, 255, 255, .75); text-transform: uppercase; }
+  .axis { position: absolute; left: 0; top: 286px; width: 1216px; height: 44px; border-radius: 22px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .45); }
+  .hl { position: absolute; top: 286px; height: 44px; border-radius: 22px; background: rgba(11, 37, 69, .6); transition: left .55s cubic-bezier(.3, .7, .2, 1), width .55s cubic-bezier(.3, .7, .2, 1); }
+  .tick { position: absolute; top: 302px; width: 76px; text-align: center; font: 700 12px/1 'Lato', sans-serif; color: rgba(255, 255, 255, .88); }
+  .ms { position: absolute; width: 200px; text-align: right; }
+  .ms b { display: block; font: 700 15px/1.3 'Lato', sans-serif; color: #FFFFFF; }
+  .ms span { display: block; margin-top: 4px; font: 400 12px/1.3 'Lato', sans-serif; color: rgba(255, 255, 255, .82); }
+  .pbox { position: absolute; padding-left: 14px; border-left: 1px solid #FFFFFF; opacity: 0; transition: opacity .45s ease; }
+  .pbox.on { opacity: 1; }
+  .pbox b { display: block; font: 700 11px/1 'Lato', sans-serif; letter-spacing: 2.2px; color: var(--navy); text-transform: uppercase; }
+  .pbox span { display: block; margin-top: 8px; font: 700 14px/1.6 'Lato', sans-serif; color: #FFFFFF; }
+
+  /* 10 · my role */
+  .rl { display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 436px); gap: 80px; margin-top: 56px; }
+  .ri { display: flex; gap: 26px; padding: 22px 0; border-top: 1px solid rgba(234, 244, 251, .12); }
+  .ri b { width: 40px; flex-shrink: 0; font: 300 26px/1 'Outfit', sans-serif; color: var(--sky); }
+  .ri h4 { margin: 0; font: 600 21px/1.3 'Outfit', sans-serif; color: #FFFFFF; }
+  .ri p { margin: 6px 0 0; font: 400 15px/1.55 'Lato', sans-serif; color: var(--dim); }
+  .learn { padding-top: 22px; }
+  .learn p { margin: 16px 0 0; font: 300 28px/1.4 'Outfit', sans-serif; color: #FFFFFF; }
+  .learn p em { font-style: normal; font-weight: 600; color: var(--sky); }
+  .close { margin-top: 170px; padding-top: 48px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .close .team { font: 400 15px/1.9 'Lato', sans-serif; color: var(--dim); }
+  .close .team b { color: #FFFFFF; font-weight: 400; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .cta a { padding: 14px 26px; border-radius: 999px; font: 400 15px/1 'Lato', sans-serif; transition: transform .25s, background .25s; }
+  .cta .p1 { background: linear-gradient(90deg, #22A9EA, #0474BA 55%, #0A3F88); color: #FFFFFF; }
+  .cta .p2 { border: 1px solid rgba(234, 244, 251, .35); color: var(--ink); }
+  .cta a:hover { transform: translateY(-2px); }
+  .copied { margin: 10px 0 0; min-height: 18px; font: 400 13px/1.4 'Lato', sans-serif; color: var(--ice); text-align: right; }
+
+  /* the phone versions of the interactive pieces (hidden on wider screens) */
+  .mob { display: none; }
+
+  /* ---------- tablets ---------- */
+  @media (max-width: 1200px) {
+    :root { --pad: 64px; }
+    .landing .txt { left: 64px; }
+    .q { grid-template-columns: 1fr; gap: 40px; }
+    .gsr { grid-template-columns: 1.3fr 40px 1fr 0.8fr; }
+    .rl { grid-template-columns: 1fr; gap: 40px; }
   }
+  @media (max-width: 980px) and (min-width: 761px) {
+    .landing .photo { left: 40%; }
+    .landing .desc { width: 440px; }
+    .landing .txt { width: 520px; }
+  }
+
+  /* ---------- phones ---------- */
+  /* below 1024: the tap-friendly versions of the infographics */
+  @media (max-width: 1024px) {
+    .desk { display: none !important; }
+    .mob { display: block; }
+    .stats .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 24px; }
+    /* phone pieces */
+    .mtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .mtabs button { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(234, 244, 251, .25); font: 700 13px/1 'Lato', sans-serif; color: var(--muted); transition: background .3s, color .3s, border-color .3s; }
+    .mtabs button.on { background: var(--cobalt); border-color: var(--cobalt); color: #FFFFFF; }
+    .band .mtabs button { border-color: rgba(255, 255, 255, .45); color: rgba(255, 255, 255, .85); }
+    .band .mtabs button.on { background: #FFFFFF; color: var(--deep); }
+    .mcard { margin-top: 20px; padding: 18px 0 0; border-top: 1px solid var(--rule); }
+    .band .mcard { border-top-color: rgba(255, 255, 255, .3); }
+    .mcard h3 { margin: 0; font: 700 24px/1.2 'Outfit', sans-serif; color: #FFFFFF; }
+    .mcard .num { font: 300 40px/1 'Outfit', sans-serif; color: rgba(127, 224, 255, .5); }
+    .mcard p { margin: 10px 0 0; font: 400 15px/1.55 'Lato', sans-serif; color: var(--soft); }
+    .band .mcard p { color: rgba(255, 255, 255, .9); }
+    .mcard .qt p { margin: 0; color: var(--ink); }
+    .msteps li { list-style: none; }
+    .msteps { margin: 26px 0 0; padding: 0; }
+    .msteps button { display: flex; width: 100%; gap: 14px; padding: 14px 0; border-top: 1px solid var(--rule); text-align: left; }
+    .msteps button b { width: 26px; font: 700 12px/1.6 'Lato', sans-serif; letter-spacing: 1.5px; color: var(--cyan); }
+    .msteps button span { font: 600 18px/1.3 'Outfit', sans-serif; color: #FFFFFF; }
+    .msteps .more { max-height: 0; overflow: hidden; padding-left: 40px; transition: max-height .45s ease; }
+    .msteps .more p { margin: 0 0 14px; font: 400 15px/1.5 'Lato', sans-serif; color: var(--soft); }
+    .msteps li.on .more { max-height: 160px; }
+    .msteps li.on button span { color: var(--ice); }
+    .mfield { display: flex; justify-content: space-between; margin-top: 30px; text-align: center; }
+    .mfield b { display: block; font: 600 36px/1 'Outfit', sans-serif; } .mfield span { display: block; margin-top: 6px; font: 400 12px/1.35 'Lato', sans-serif; color: var(--dim); max-width: 100px; }
+    .mevs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .mevs b { display: block; font: 800 24px/1 'Outfit', sans-serif; color: #FFFFFF; } .mevs span { display: block; margin-top: 6px; font: 400 12px/1.35 'Lato', sans-serif; color: rgba(255, 255, 255, .88); }
+    .mins { margin: 18px 0 0; padding: 0; list-style: none; }
+    .mins li { padding: 8px 0; font: 400 15px/1.3 'Outfit', sans-serif; color: rgba(255, 255, 255, .55); transition: color .3s; }
+    .mins li.on { color: #FFFFFF; font-weight: 700; }
+    .mms { margin: 18px 0 0; padding: 0; list-style: none; }
+    .mms li { padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .25); font: 700 14px/1.3 'Lato', sans-serif; color: #FFFFFF; }
+    .mms li span { display: block; margin-top: 3px; font-weight: 400; font-size: 12px; color: rgba(255, 255, 255, .8); }
+  }
+  @media (max-width: 760px) {
+    :root { --pad: 20px; --bar: 54px; }
+    .o1 { display: none !important; }
+    .o4 { display: flex; }
+    .bar { height: 54px; padding: 0 12px 0 14px; gap: 10px; }
+    .o4 .home .back, .o4 .home .sep { display: none; }
+    .now { margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 18px; font: 700 12px/1 'Lato', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #FFFFFF; }
+    .now b { font-weight: 400; color: rgba(255, 255, 255, .6); }
+    .now svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 1.6; transition: transform .3s; }
+    .now[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .sheet { display: block; position: fixed; left: 10px; right: 10px; top: 62px; z-index: 21; margin: 0; padding: 8px; list-style: none; background: #0A3F88; border: 1px solid rgba(255, 255, 255, .2); border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s, transform .3s cubic-bezier(.3, .7, .2, 1); }
+    .sheet.open { opacity: 1; transform: none; pointer-events: auto; }
+    .sheet a { display: flex; gap: 14px; padding: 12px; border-radius: 10px; font: 700 14px/1 'Lato', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .75); }
+    .sheet a b { font-weight: 400; width: 20px; color: rgba(255, 255, 255, .5); }
+    .sheet a[aria-current="true"] { background: rgba(255, 255, 255, .12); color: #FFFFFF; }
+    .sheet .all { margin-top: 4px; border-top: 1px solid rgba(255, 255, 255, .15); border-radius: 0 0 10px 10px; font-size: 12px; }
+
+    section { padding: 88px var(--pad); }
+    .h2 { font-size: 32px; line-height: 1.12; }
+    .lede { font-size: 16px; }
+
+    .landing { height: auto; }
+    .landing .in { position: relative; top: 0; height: auto; padding: calc(var(--bar) + 34px) var(--pad) 0; display: flex; flex-direction: column; }
+    .landing .txt { order: 1; }
+    .landing .photo { order: 2; position: relative; left: auto; right: auto; top: auto; height: 250px; margin: 34px calc(-1 * var(--pad)) 0;
+      background: linear-gradient(180deg, rgba(8, 61, 153, .45) 0%, rgba(8, 61, 153, .05) 35%, rgba(8, 61, 153, .3) 100%), url(design-audit/landing-photo.jpg) 62% 40% / cover no-repeat; }
+    .landing .cap { order: 3; }
+    .landing .over { display: none; }
+    .landing .txt { position: relative; left: auto; top: auto; width: auto; }
+    .landing .kick { font-size: 11px; letter-spacing: 2.4px; }
+    .landing h1 { font-size: 56px; }
+    .landing .sub { margin-top: 14px; font-size: 28px; }
+    .landing .desc { width: auto; margin-top: 22px; font-size: 16px; }
+    .landing .meta { margin-top: 24px; font-size: 13.5px; line-height: 24px; }
+    .landing .tags { margin-top: 26px; }
+    .landing .tags span { font-size: 13px; padding: 8px 14px; }
+    .landing .logo { position: relative; right: auto; top: auto; order: 0; width: 44px; height: 44px; margin-bottom: 18px; }
+    .landing .cap { position: relative; right: auto; bottom: auto; padding: 14px var(--pad) 26px; text-align: right; font-size: 10px; }
+
+    .stats { padding: 34px var(--pad); }
+    .stats .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+    .stat b { font-size: 36px; }
+
+    .dots .top { min-height: 64px; } .dots .call b { font-size: 32px; } .dots .call span { font-size: 13px; }
+    .lg { padding: 6px 12px; font-size: 13px; } .lg b { font-size: 16px; }
+    .legend .hint { margin-left: 0; width: 100%; }
+    .quote { font-size: 26px; }
+
+    .threads .labels { height: 40px; } .threads .fs { width: auto; } .threads .fs b { font-size: 24px; } .threads .fs span { display: none; }
+    .tcap { margin: 14px 0 0; font: 400 13px/1.5 'Lato', sans-serif; color: var(--muted); }
+    .threads .fs.last { transform: translateX(-60%); }
+
+    .crow { grid-template-columns: 1fr; margin-top: 44px; }
+    .crow .topic { font-size: 24px; } .crow svg { display: none; }
+    .crow .voices { margin-top: 16px; padding-left: 14px; border-left: 1px solid var(--cobalt); }
+    .voice p { font-size: 17px; }
+
+    .gsr { grid-template-columns: 1fr; gap: 8px; } .gsr .arrow { width: 40px; } .gsr .c { text-align: left; }
+    .gsr:first-child { display: none; }
+
+    .cols { grid-template-columns: 1fr; gap: 14px; margin-top: 40px; }
+    .col .n { font-size: 56px; } .col h3 { font-size: 24px; }
+
+    .leghead { flex-direction: column; align-items: flex-start; }
+    .toggle { margin-left: 0; margin-top: 24px; }
+    .colheads { display: none; }
+    .lrow { grid-template-columns: 1fr; gap: 12px; }
+    .bridge { margin: 6px 0; }
+
+    .rl { margin-top: 34px; } .learn p { font-size: 22px; }
+    .close { margin-top: 90px; }
+    .copied { text-align: left; }
+
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01s !important; } }
 </style>
 </head>
 <body>
-  <header class="bar">
+  <header class="bar o1" aria-label="Case study">
     <a class="home" href="../index.html#all-projects" aria-label="Back to all projects">
-      <svg class="mono" aria-hidden="true"><path d="M568.1,489.7L569.6,492.0L571.6,495.0L574.3,498.4L575.8,500.2L577.3,502.0L579.1,503.5L580.8,505.0L582.6,506.4L585.9,509.0L589.3,511.1L592.8,513.2L596.2,515.1L599.8,516.8L603.6,518.3L607.5,519.6L611.2,520.6L615.1,521.5L619.1,522.2L623.2,522.7L627.5,523.2L631.7,523.2L635.8,523.3L639.8,522.9L644.0,522.5L648.2,521.8L652.4,521.0L656.5,519.8L660.5,518.4L664.4,517.0L668.1,515.3L671.9,513.3L675.6,511.2L679.1,508.7L682.4,506.1L685.3,503.3L688.1,500.5L690.8,497.4L693.2,493.8L695.5,490.1L697.3,486.1L698.7,482.2L699.9,478.4L700.4,474.6L700.6,470.5L700.3,466.3L699.6,462.3L698.3,458.5L696.5,455.0L694.5,451.8L691.9,448.8L689.0,445.8L685.5,443.1L681.7,440.9L679.8,439.8L676.1,438.0L672.4,436.6L668.5,435.3L664.5,434.2L660.5,433.2L656.4,432.4L652.3,431.4L648.3,430.7L644.3,429.8L640.4,428.9L636.4,428.0L632.4,427.0L628.5,426.0L624.7,424.8L620.8,423.3L616.9,421.6L614.9,420.6L610.9,418.5L607.8,416.4L605.2,414.3L602.6,412.1L600.2,409.6L598.1,406.8L596.4,404.1L594.7,400.4L593.4,396.6L592.7,392.7L592.6,389.0L592.9,385.2L593.8,381.3L595.1,377.4L596.9,373.7L599.0,370.2L601.3,367.2L603.6,364.7L606.2,362.1L609.2,359.5L612.5,357.2L615.9,354.9L619.6,353.0L623.2,351.3L626.8,349.8L630.6,348.4L634.6,347.4L638.6,346.4L642.7,345.7L646.8,345.2L650.9,345.1L654.9,345.1L659.1,345.2L663.2,345.8L667.4,346.4L671.4,347.3L675.4,348.5L679.2,350.0L683.1,351.2L686.7,353.1L690.2,355.0L693.8,357.1L697.2,359.4L700.4,362.0L703.5,364.5L706.5,367.3L709.3,370.0L711.9,373.0L714.5,376.2L716.9,379.4L719.3,382.7L721.5,386.1L723.7,389.6L725.9,393.4L727.7,396.5L729.6,400.0L731.4,403.7L733.4,407.2L735.2,410.8L737.1,414.2L739.0,417.8L740.8,421.5L742.8,425.1L744.3,428.3L746.2,431.9L748.2,435.6L750.1,439.2L752.0,442.8L752.4,444.8L754.7,448.3L756.6,451.9L758.4,455.3L760.2,458.5L762.1,462.1L764.2,465.9L766.2,469.6L768.2,473.3L769.9,477.0L771.4,480.5L773.0,484.1L774.3,488.0L775.1,491.9L775.7,495.9L775.9,499.6L775.4,503.4L774.4,507.3L772.8,511.1L770.8,514.7L768.3,517.6L765.3,520.1L761.7,522.1L757.7,523.8L753.6,524.5L749.7,524.7L745.9,524.4L742.0,523.5L738.4,521.7L735.2,519.7L732.5,517.7L730.2,515.0L727.9,512.0L726.0,508.6L724.6,504.8L723.5,501.2L723.0,497.3L722.9,493.3L723.1,489.1L723.9,485.0L725.2,481.3L726.5,477.8L728.1,474.4L729.9,471.0L732.0,467.5L733.2,465.6L735.6,462.2L737.7,459.2L739.9,456.1L742.3,453.2L744.9,450.0L747.3,446.8L749.8,443.5L752.2,440.4L754.4,437.6L756.5,435.3L759.0,432.3L761.4,429.1L764.0,426.0L766.6,422.8L769.3,419.5L772.0,416.1L774.6,412.8L777.1,409.7L779.6,406.5L782.0,403.4L784.6,400.1L787.2,396.9L789.9,393.7L792.4,390.4L794.9,387.2L797.5,384.0L799.9,380.9L802.4,377.7L804.0,375.7L805.4,373.8L806.8,372.0L808.2,370.2L809.6,368.4L811.0,366.7L813.6,363.4L816.2,360.2L818.7,357.5L821.0,355.0L822.6,353.3L824.6,351.5L826.4,349.9L829.4,347.6L832.0,346.1L835.1,344.8L838.6,344.4L841.8,345.1L844.2,346.8L846.2,349.5L847.8,353.6L848.4,356.7L849.0,359.8L849.1,363.4L849.3,367.5L849.3,375.0L849.3,400.9L849.3,450.3L849.3,500.0L849.3,530.6L849.2,541.7L849.1,542.8"/></svg><span class="sep"></span><span class="back">← All projects</span>
+      <svg class="mono" aria-hidden="true"><path d="M568.1,489.7L569.6,492.0L571.6,495.0L574.3,498.4L575.8,500.2L577.3,502.0L579.1,503.5L580.8,505.0L582.6,506.4L585.9,509.0L589.3,511.1L592.8,513.2L596.2,515.1L599.8,516.8L603.6,518.3L607.5,519.6L611.2,520.6L615.1,521.5L619.1,522.2L623.2,522.7L627.5,523.2L631.7,523.2L635.8,523.3L639.8,522.9L644.0,522.5L648.2,521.8L652.4,521.0L656.5,519.8L660.5,518.4L664.4,517.0L668.1,515.3L671.9,513.3L675.6,511.2L679.1,508.7L682.4,506.1L685.3,503.3L688.1,500.5L690.8,497.4L693.2,493.8L695.5,490.1L697.3,486.1L698.7,482.2L699.9,478.4L700.4,474.6L700.6,470.5L700.3,466.3L699.6,462.3L698.3,458.5L696.5,455.0L694.5,451.8L691.9,448.8L689.0,445.8L685.5,443.1L681.7,440.9L679.8,439.8L676.1,438.0L672.4,436.6L668.5,435.3L664.5,434.2L660.5,433.2L656.4,432.4L652.3,431.4L648.3,430.7L644.3,429.8L640.4,428.9L636.4,428.0L632.4,427.0L628.5,426.0L624.7,424.8L620.8,423.3L616.9,421.6L614.9,420.6L610.9,418.5L607.8,416.4L605.2,414.3L602.6,412.1L600.2,409.6L598.1,406.8L596.4,404.1L594.7,400.4L593.4,396.6L592.7,392.7L592.6,389.0L592.9,385.2L593.8,381.3L595.1,377.4L596.9,373.7L599.0,370.2L601.3,367.2L603.6,364.7L606.2,362.1L609.2,359.5L612.5,357.2L615.9,354.9L619.6,353.0L623.2,351.3L626.8,349.8L630.6,348.4L634.6,347.4L638.6,346.4L642.7,345.7L646.8,345.2L650.9,345.1L654.9,345.1L659.1,345.2L663.2,345.8L667.4,346.4L671.4,347.3L675.4,348.5L679.2,350.0L683.1,351.2L686.7,353.1L690.2,355.0L693.8,357.1L697.2,359.4L700.4,362.0L703.5,364.5L706.5,367.3L709.3,370.0L711.9,373.0L714.5,376.2L716.9,379.4L719.3,382.7L721.5,386.1L723.7,389.6L725.9,393.4L727.7,396.5L729.6,400.0L731.4,403.7L733.4,407.2L735.2,410.8L737.1,414.2L739.0,417.8L740.8,421.5L742.8,425.1L744.3,428.3L746.2,431.9L748.2,435.6L750.1,439.2L752.0,442.8L752.4,444.8L754.7,448.3L756.6,451.9L758.4,455.3L760.2,458.5L762.1,462.1L764.2,465.9L766.2,469.6L768.2,473.3L769.9,477.0L771.4,480.5L773.0,484.1L774.3,488.0L775.1,491.9L775.7,495.9L775.9,499.6L775.4,503.4L774.4,507.3L772.8,511.1L770.8,514.7L768.3,517.6L765.3,520.1L761.7,522.1L757.7,523.8L753.6,524.5L749.7,524.7L745.9,524.4L742.0,523.5L738.4,521.7L735.2,519.7L732.5,517.7L730.2,515.0L727.9,512.0L726.0,508.6L724.6,504.8L723.5,501.2L723.0,497.3L722.9,493.3L723.1,489.1L723.9,485.0L725.2,481.3L726.5,477.8L728.1,474.4L729.9,471.0L732.0,467.5L733.2,465.6L735.6,462.2L737.7,459.2L739.9,456.1L742.3,453.2L744.9,450.0L747.3,446.8L749.8,443.5L752.2,440.4L754.4,437.6L756.5,435.3L759.0,432.3L761.4,429.1L764.0,426.0L766.6,422.8L769.3,419.5L772.0,416.1L774.6,412.8L777.1,409.7L779.6,406.5L782.0,403.4L784.6,400.1L787.2,396.9L789.9,393.7L792.4,390.4L794.9,387.2L797.5,384.0L799.9,380.9L802.4,377.7L804.0,375.7L805.4,373.8L806.8,372.0L808.2,370.2L809.6,368.4L811.0,366.7L813.6,363.4L816.2,360.2L818.7,357.5L821.0,355.0L822.6,353.3L824.6,351.5L826.4,349.9L829.4,347.6L832.0,346.1L835.1,344.8L838.6,344.4L841.8,345.1L844.2,346.8L846.2,349.5L847.8,353.6L848.4,356.7L849.0,359.8L849.1,363.4L849.3,367.5L849.3,375.0L849.3,400.9L849.3,450.3L849.3,500.0L849.3,530.6L849.2,541.7L849.1,542.8"/></svg><span class="sep"></span><span class="back">All projects</span>
     </a>
-    <span class="status"><i class="pulse" aria-hidden="true"></i>In progress</span>
+    <nav aria-label="Chapters"><ul class="chapters"></ul></nav>
+    <span class="progress"></span>
   </header>
+  <header class="bar o4" aria-label="Case study">
+    <a class="home" href="../index.html#all-projects" aria-label="Back to all projects"><svg class="mono" aria-hidden="true"><path d="M568.1,489.7L569.6,492.0L571.6,495.0L574.3,498.4L575.8,500.2L577.3,502.0L579.1,503.5L580.8,505.0L582.6,506.4L585.9,509.0L589.3,511.1L592.8,513.2L596.2,515.1L599.8,516.8L603.6,518.3L607.5,519.6L611.2,520.6L615.1,521.5L619.1,522.2L623.2,522.7L627.5,523.2L631.7,523.2L635.8,523.3L639.8,522.9L644.0,522.5L648.2,521.8L652.4,521.0L656.5,519.8L660.5,518.4L664.4,517.0L668.1,515.3L671.9,513.3L675.6,511.2L679.1,508.7L682.4,506.1L685.3,503.3L688.1,500.5L690.8,497.4L693.2,493.8L695.5,490.1L697.3,486.1L698.7,482.2L699.9,478.4L700.4,474.6L700.6,470.5L700.3,466.3L699.6,462.3L698.3,458.5L696.5,455.0L694.5,451.8L691.9,448.8L689.0,445.8L685.5,443.1L681.7,440.9L679.8,439.8L676.1,438.0L672.4,436.6L668.5,435.3L664.5,434.2L660.5,433.2L656.4,432.4L652.3,431.4L648.3,430.7L644.3,429.8L640.4,428.9L636.4,428.0L632.4,427.0L628.5,426.0L624.7,424.8L620.8,423.3L616.9,421.6L614.9,420.6L610.9,418.5L607.8,416.4L605.2,414.3L602.6,412.1L600.2,409.6L598.1,406.8L596.4,404.1L594.7,400.4L593.4,396.6L592.7,392.7L592.6,389.0L592.9,385.2L593.8,381.3L595.1,377.4L596.9,373.7L599.0,370.2L601.3,367.2L603.6,364.7L606.2,362.1L609.2,359.5L612.5,357.2L615.9,354.9L619.6,353.0L623.2,351.3L626.8,349.8L630.6,348.4L634.6,347.4L638.6,346.4L642.7,345.7L646.8,345.2L650.9,345.1L654.9,345.1L659.1,345.2L663.2,345.8L667.4,346.4L671.4,347.3L675.4,348.5L679.2,350.0L683.1,351.2L686.7,353.1L690.2,355.0L693.8,357.1L697.2,359.4L700.4,362.0L703.5,364.5L706.5,367.3L709.3,370.0L711.9,373.0L714.5,376.2L716.9,379.4L719.3,382.7L721.5,386.1L723.7,389.6L725.9,393.4L727.7,396.5L729.6,400.0L731.4,403.7L733.4,407.2L735.2,410.8L737.1,414.2L739.0,417.8L740.8,421.5L742.8,425.1L744.3,428.3L746.2,431.9L748.2,435.6L750.1,439.2L752.0,442.8L752.4,444.8L754.7,448.3L756.6,451.9L758.4,455.3L760.2,458.5L762.1,462.1L764.2,465.9L766.2,469.6L768.2,473.3L769.9,477.0L771.4,480.5L773.0,484.1L774.3,488.0L775.1,491.9L775.7,495.9L775.9,499.6L775.4,503.4L774.4,507.3L772.8,511.1L770.8,514.7L768.3,517.6L765.3,520.1L761.7,522.1L757.7,523.8L753.6,524.5L749.7,524.7L745.9,524.4L742.0,523.5L738.4,521.7L735.2,519.7L732.5,517.7L730.2,515.0L727.9,512.0L726.0,508.6L724.6,504.8L723.5,501.2L723.0,497.3L722.9,493.3L723.1,489.1L723.9,485.0L725.2,481.3L726.5,477.8L728.1,474.4L729.9,471.0L732.0,467.5L733.2,465.6L735.6,462.2L737.7,459.2L739.9,456.1L742.3,453.2L744.9,450.0L747.3,446.8L749.8,443.5L752.2,440.4L754.4,437.6L756.5,435.3L759.0,432.3L761.4,429.1L764.0,426.0L766.6,422.8L769.3,419.5L772.0,416.1L774.6,412.8L777.1,409.7L779.6,406.5L782.0,403.4L784.6,400.1L787.2,396.9L789.9,393.7L792.4,390.4L794.9,387.2L797.5,384.0L799.9,380.9L802.4,377.7L804.0,375.7L805.4,373.8L806.8,372.0L808.2,370.2L809.6,368.4L811.0,366.7L813.6,363.4L816.2,360.2L818.7,357.5L821.0,355.0L822.6,353.3L824.6,351.5L826.4,349.9L829.4,347.6L832.0,346.1L835.1,344.8L838.6,344.4L841.8,345.1L844.2,346.8L846.2,349.5L847.8,353.6L848.4,356.7L849.0,359.8L849.1,363.4L849.3,367.5L849.3,375.0L849.3,400.9L849.3,450.3L849.3,500.0L849.3,530.6L849.2,541.7L849.1,542.8"/></svg></a>
+    <button class="now" type="button" aria-expanded="false" aria-controls="sheet"><span class="now-label">Overview</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+    <span class="progress"></span>
+  </header>
+  <ol class="sheet" id="sheet"></ol>
 
-  <main>
-    <section class="open">
-      <div class="rise">
-        <p class="kicker">Design audit · Organisation design</p>
+  <main aria-label="Inside IKC: organisation design audit case study">
+
+  <!-- landing -->
+  <section class="landing" id="overview">
+    <div class="in">
+      <div class="photo" role="img" aria-label="Women at IKC rolling khakhra by hand on the factory floor"></div>
+      <div class="over"></div>
+      <img class="logo" src="design-audit/ikc-logo.png" alt="IKC, since 1965" width="52" height="52">
+      <div class="txt">
+        <p class="kick">Organisation design audit · IKC Foods LLP</p>
         <h1>Inside IKC</h1>
-        <p class="sub">An immersive organisational design audit at IKC Foods LLP</p>
-        <p class="question">How ready is a 60-year-old family food brand for its next five years?</p>
-        <p class="lede">IKC Foods has grown on 60 years of trust, but its next chapter depends on how the organisation works every day. This audit follows the work across 11 divisions, from factory floor to store shelf, to see what people do versus say, and to shape it into opportunity areas for a future-ready IKC.</p>
+        <p class="sub">where heritage meets <b>scale.</b></p>
+        <p class="desc">An immersive audit of how Induben Khakhrawala, a 60-year-old khakhra brand from Ahmedabad, is designed as an organisation, and how ready it is to carry its promise into the next phase of growth.</p>
+        <div class="meta"><b>3-member team</b><i>|</i>8 weeks<i>|</i>Organization Design<br>Methods: ethnography<i>|</i>interviews<i>|</i>process mapping<i>|</i>thematic coding<i>|</i><br class="desk">appreciative inquiry<i>|</i>business model design</div>
+        <div class="tags"><span>Design audit</span><span>Organisation design</span><span>Strategic design</span></div>
       </div>
-    </section>
+      <p class="cap">Induben Khakhrawala · Ahmedabad</p>
+    </div>
+  </section>
 
-    <section class="now rise" aria-label="Where the study stands">
-      <div class="label">Where it stands<small>November 2026</small></div>
-      <p>The field is done, the synthesis is still taking shape. <em>By the time we speak, there’ll be more to show.</em></p>
-    </section>
+  <div class="stats"><div class="wrap">
+    <div class="stat"><b>1965</b><span>a home kitchen in Ahmedabad becomes IKC</span></div>
+    <div class="stat"><b>11</b><span>divisions observed, from inward to dispatch</span></div>
+    <div class="stat"><b>21</b><span>interviews: 7 structured, 14 on the floor</span></div>
+    <div class="stat"><b>175</b><span>statements coded into 16 topics</span></div>
+    <div class="stat"><b class="hi">3</b><span>organisational gaps, each with a way forward</span></div>
+    <div class="stat"><b>2031</b><span>the IPO goal the roadmap builds towards</span></div>
+  </div></div>
 
-    <ol class="stages rise" aria-label="The three stages of the audit">
-      <li>
-        <span class="step">01 · Frame</span>
-        <h2>Scan the context</h2>
-        <p>Why FMCG, why IKC: the core audit question, four lenses, and the company’s history since 1965.</p>
-        <span class="tag">Done</span>
-      </li>
-      <li>
-        <span class="step">02 · Immerse</span>
-        <h2>See and sense on the floor</h2>
-        <p>Ethnography, fly-on-the-wall, sketchnoting and role-play, from inward to dispatch, plus store visits as customers.</p>
-        <span class="tag">Done</span>
-      </li>
-      <li class="going">
-        <span class="step">03 · Make sense</span>
-        <h2>Code, triangulate, synthesise</h2>
-        <p>From findings to patterns to insights, then the “How might we…” questions and opportunity areas.</p>
-        <span class="tag">Taking shape now</span>
-      </li>
-    </ol>
+  <!-- 01 context -->
+  <section class="dark" id="context"><div class="wrap">
+    <p class="k">01 · Context</p>
+    <h2 class="h2">A trusted name, holding <b>0.04%</b> of the plate</h2>
+    <p class="lede">India’s packaged snack market was worth ₹46,571 cr in 2024 and is set to double by 2033. Ethnic snacks are growing fastest, yet a brand Gujarati households have trusted for 60 years holds about one part in 2,500 of it.</p>
+    <div class="dots" id="dots"></div>
+  </div></section>
 
-    <section class="counts rise" aria-label="The fieldwork so far">
-      <div><b>11</b>divisions observed, inward to dispatch</div>
-      <div><b>21</b>interviews: 7 structured, 14 on the floor</div>
-      <div><b>175</b>coded findings, across 25 themes</div>
-      <div><b>6</b>key insights emerging so far</div>
-    </section>
-    <section class="close rise">
-      <dl class="team">
-        <div><dt>Team</dt><dd>3 members <span class="bar-sep">|</span> 8-week project</dd></div>
-        <div><dt>Methods</dt><dd>Secondary research, site walk-throughs and floor mapping, ethnography and fly-on-the-wall observation, sketchnoting and role-play, structured and on-the-floor interviews, store visits, capability mapping, swimlane process mapping, the strategic design audit canvas, and thematic coding with cross-source triangulation</dd></div>
-      </dl>
-      <div class="reach">
-        <a class="primary" href="mailto:monalivalen@gmail.com?subject=About%20the%20IKC%20design%20audit">Ask me about it →</a>
-        <span class="mail">monalivalen@gmail.com<span class="copied" aria-live="polite"></span></span>
+  <section class="band"><div class="wrap q">
+    <div><p class="small">The core audit question</p>
+      <p class="quote">“How can an established, culturally rooted organisation <em>evolve for the future</em>, without losing the identity that made it successful?”</p></div>
+    <div><p class="small">Seven research questions, three lenses</p>
+      <div class="lens" style="margin-top:18px"><h4>Market lens<span>RQ 1 · 7</span></h4><p>Which markets, channels and product lines IKC serves, what the money looks like, and who it competes with.</p></div>
+      <div class="lens"><h4>Customer lens<span>RQ 2 · 4 · 5</span></h4><p>Who the customers are, what they struggle with, and how their problems are taken in and fixed.</p></div>
+      <div class="lens"><h4>Organisation lens<span>RQ 3 · 6</span></h4><p>How the workforce is divided, how capability and information spread, and how an order moves to the shelf.</p></div></div>
+  </div></section>
+
+  <!-- 02 approach -->
+  <section class="dark" id="approach"><div class="wrap">
+    <p class="k">02 · Approach</p>
+    <h2 class="h2">Eight steps, from the <em>shop floor</em> to a roadmap</h2>
+    <div class="scale desk" data-w="1216" data-h="620" style="margin-top:30px"><div class="stage steps" id="steps"></div></div>
+    <div class="mob" id="msteps"></div>
+    <div class="threads" id="threads"></div>
+  </div></section>
+
+  <!-- 03 synthesis -->
+  <section class="dark" id="synthesis"><div class="wrap">
+    <p class="k">03 · Synthesis</p>
+    <h2 class="h2">175 statements, <em>sorted into 16 topics</em></h2>
+    <p class="lede">Each circle is a topic, sized by how often it came up. The largest by far: how decisions get made and followed up.</p>
+    <div class="scale desk" data-w="1216" data-h="660" style="margin-top:50px"><div class="stage" id="topics"></div></div>
+    <div class="mob" id="mtopics"></div>
+  </div></section>
+
+  <!-- 04 contradictions -->
+  <section class="dark"><div class="wrap">
+    <p class="k">04 · Contradictions</p>
+    <h2 class="h2">Same organisation, <em>different answers</em></h2>
+    <p class="lede">Where the partners and the floor described the same thing differently, the split itself became evidence.</p>
+    <div class="crow"><div class="topic">Capacity<span>Two answers</span></div><svg viewBox="0 0 360 170" aria-hidden="true"><path d="M0 85 H120 C 200 85, 220 32, 340 32" stroke="#3FBEF0" stroke-width="1.2" fill="none"/><path d="M120 85 C 200 85, 220 138, 340 138" stroke="#7FE0FF" stroke-width="1.2" fill="none" stroke-dasharray="3 4"/><circle cx="120" cy="85" r="4" fill="#00A7E1"/></svg><div class="voices"><div class="voice"><p>“No extra machines, space or people are needed for the next 2 years.”</p><span>Chintak sir · partner</span></div><div class="voice b"><p>“About 80 women are needed against 55–65 available.”</p><span>Nishit sir, citing Snehal · floor</span></div></div></div>
+    <div class="crow"><div class="topic">Why people stay<span>Two answers</span></div><svg viewBox="0 0 360 170" aria-hidden="true"><path d="M0 85 H120 C 200 85, 220 32, 340 32" stroke="#3FBEF0" stroke-width="1.2" fill="none"/><path d="M120 85 C 200 85, 220 138, 340 138" stroke="#7FE0FF" stroke-width="1.2" fill="none" stroke-dasharray="3 4"/><circle cx="120" cy="85" r="4" fill="#00A7E1"/></svg><div class="voices"><div class="voice"><p>“The workers are his two hands; the women are daughters.”</p><span>Nishit sir · Chintak sir · partners</span></div><div class="voice b"><p>“The work is easy; a new place means learning new things.”</p><span>Rina · Narmada · workers</span></div></div></div>
+  </div></section>
+
+  <!-- 05 insights to gaps -->
+  <section class="band" id="gaps"><div class="wrap">
+    <p class="k">05 · Insights to gaps</p>
+    <h2 class="h2">From five insights to <em>three gaps</em></h2>
+    <div class="scale desk" data-w="1216" data-h="760" style="margin-top:56px"><div class="stage" id="trace"></div></div>
+    <div class="mob" id="mtrace"></div>
+  </div></section>
+
+  <!-- 06 appreciative inquiry -->
+  <section class="dark" id="vision"><div class="wrap">
+    <p class="k">06 · Appreciative inquiry</p>
+    <h2 class="h2">Each gap rests on <em>something that already works</em></h2>
+    <div class="scale desk" data-w="1216" data-h="640" style="margin-top:60px"><div class="stage" id="ai"></div></div>
+    <div class="mob" id="mai"></div>
+    <div class="gs">
+      <div class="gsr"><span class="small">Audited gap</span><span></span><span class="small">Strength behind it</span><span class="small" style="text-align:right">Positive core</span></div>
+      <div class="gsr"><span class="a">01 · Capability and information concentrated in a few people</span><span class="arrow"></span><span class="b">Capabilities of the managing partners</span><span class="c">Deep technical know-how</span></div>
+      <div class="gsr"><span class="a">02 · Growth planning ahead of capability and capacity</span><span class="arrow"></span><span class="b">Real market demand and an aspiration to expand</span><span class="c">Sustained demand, a large market</span></div>
+      <div class="gsr"><span class="a">03 · No customer research or CX strategy</span><span class="arrow"></span><span class="b">High customer return rate, from consistent taste</span><span class="c">Loyal customers, a legacy</span></div>
+    </div>
+  </div></section>
+
+  <!-- 07 solutions -->
+  <section class="band" id="solutions"><div class="wrap">
+    <p class="k">07 · Solutions</p>
+    <h2 class="h2">From insights <em>to impact</em></h2>
+    <div class="cols" id="cols"></div>
+    <p class="hint" style="margin-top:26px">Point at a solution to bring it forward</p>
+  </div></section>
+
+  <!-- 08 legacy to listing -->
+  <section class="dark"><div class="wrap leg" id="leg">
+    <div class="leghead">
+      <div><p class="k">08 · Legacy to listing</p><h2 class="h2">Aligning the business model with <em>the 2031 IPO goal</em></h2></div>
+      <button class="toggle" type="button" aria-pressed="true" aria-label="Show the 2031 business model"><span class="t1">TODAY</span><span class="sw"><i></i></span><span class="t2">2031 GOAL</span></button>
+    </div>
+    <div class="lrows" id="lrows"></div>
+  </div></section>
+
+  <!-- 09 roadmap -->
+  <section class="band" id="roadmap"><div class="wrap">
+    <p class="k">09 · Roadmap</p>
+    <h2 class="h2">Five years, <em>two tracks</em></h2>
+    <p class="lede">The organisation learns to run without the partners’ daily hand on it, while the market side tests new customers one pilot at a time.</p>
+    <div class="scale desk" data-w="1216" data-h="620" style="margin-top:60px"><div class="stage" id="road"></div></div>
+    <div class="mob" id="mroad"></div>
+  </div></section>
+
+  <!-- 10 my role -->
+  <section class="dark" id="role"><div class="wrap">
+    <p class="k">10 · My role</p>
+    <h2 class="h2">What I <em>brought to the team</em></h2>
+    <div class="rl">
+      <div>
+        <div class="ri"><b>01</b><div><h4>Framing the audit</h4><p>Set up the methodology, the core audit question and the seven research questions across three lenses.</p></div></div>
+        <div class="ri"><b>02</b><div><h4>Primary research</h4><p>Mapped the workflow and stakeholders, and spent time on the floor from inward to dispatch.</p></div></div>
+        <div class="ri"><b>03</b><div><h4>Gap 02 and Solution 03</h4><p>Traced how growth planning runs ahead of capacity, and designed the in-store customer research loop.</p></div></div>
+        <div class="ri"><b>04</b><div><h4>New segment and roadmap</h4><p>Stress-tested the traveller segment with a Lean Canvas, and co-built the five-year roadmap.</p></div></div>
       </div>
-    </section>
-    <p class="stamp">Last updated November 2026</p>
+      <div class="learn"><div class="small" style="color:var(--cyan)">What I took away</div><p>An organisation’s design shows up in its <em>hand-offs</em>. The fix is rarely a new structure; it is making what a few people know visible to everyone.</p></div>
+    </div>
+    <div class="close">
+      <div class="team"><b>Team</b> · Apoorva B S, Reeva Shah, Sushree Monalisha<br><b>Guide</b> · Prof. Bhavin Kothari, National Institute of Design</div>
+      <div><div class="cta"><a class="p1" id="ask" href="mailto:monalivalen@gmail.com?subject=About%20the%20IKC%20design%20audit">Ask me about it →</a><a class="p2" href="../index.html#all-projects">← All projects</a></div><p class="copied" id="copied" aria-live="polite"></p></div>
+    </div>
+  </div></section>
   </main>
 
 <script>
-  // the monogram's traced line, fitted to its box
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = () => innerWidth <= 760;
+  const $ = s => document.querySelector(s);
+  const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+  const pad2 = n => String(n).padStart(2, '0');
+  const fine = matchMedia('(hover: hover)').matches;
+  // point (mouse) or tap (touch) to choose
+  function choose(node, fn) { if (fine) node.addEventListener('pointerenter', fn); node.addEventListener('click', fn); node.addEventListener('focus', fn); node.tabIndex = 0; }
+
+  // ---------------- bar ----------------
+  const CHAPTERS = [['Overview', 'overview'], ['Context', 'context'], ['Approach', 'approach'], ['Synthesis', 'synthesis'], ['Gaps', 'gaps'], ['Vision', 'vision'], ['Solutions', 'solutions'], ['Roadmap', 'roadmap'], ['My role', 'role']];
+  const chapters = $('.chapters'), sheet = $('#sheet');
+  const mark = document.createElement('span'); mark.className = 'mark'; chapters.appendChild(mark);
+  CHAPTERS.forEach(([n, id]) => chapters.insertAdjacentHTML('beforeend', `<li><a href="#${id}">${n}</a></li>`));
+  CHAPTERS.forEach(([n, id], i) => sheet.insertAdjacentHTML('beforeend', `<li><a href="#${id}"><b>${pad2(i + 1)}</b>${n}</a></li>`));
+  sheet.insertAdjacentHTML('beforeend', `<li><a class="all" href="../index.html#all-projects"><b>←</b>All projects</a></li>`);
   {
-    const svg = document.querySelector('.mono'), b = svg.querySelector('path').getBBox(), pad = 2.5;
-    svg.setAttribute('viewBox', `${b.x - pad} ${b.y - pad} ${b.width + 2 * pad} ${b.height + 2 * pad}`);
+    const sk = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    sk.style.cssText = 'position:absolute;left:-9999px;top:0;width:10px;height:10px';
+    sk.innerHTML = `<path d="${document.querySelector('.mono path').getAttribute('d')}"/>`; document.body.appendChild(sk);
+    const b = sk.firstChild.getBBox(), p = 2.5; sk.remove();
+    document.querySelectorAll('.mono').forEach(s => s.setAttribute('viewBox', `${b.x - p} ${b.y - p} ${b.width + 2 * p} ${b.height + 2 * p}`));
   }
-  // "Ask me about it" opens a new mail to me; it also copies the address, so it's
-  // there to paste even where no mail app opens
-  document.querySelector('.reach .primary').addEventListener('click', () => {
-    const note = document.querySelector('.reach .copied');
-    navigator.clipboard && navigator.clipboard.writeText('monalivalen@gmail.com').then(() => { note.textContent = '· copied'; setTimeout(() => note.textContent = '', 2400); }, () => {});
-  });
-  // each part rises in once as it reaches the screen
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-  document.querySelectorAll('.rise').forEach(el => io.observe(el));
+  const secs = CHAPTERS.map(([, id]) => document.getElementById(id));
+  const nowBtn = $('.now'), nowLabel = $('.now-label');
+  function closeSheet() { sheet.classList.remove('open'); nowBtn.setAttribute('aria-expanded', 'false'); }
+  document.querySelectorAll('.chapters a, .sheet a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); closeSheet();
+  }));
+  nowBtn.addEventListener('click', () => { const o = !sheet.classList.contains('open'); sheet.classList.toggle('open', o); nowBtn.setAttribute('aria-expanded', o); });
+  addEventListener('click', e => { if (!e.target.closest('.sheet, .now')) closeSheet(); });
+  const progress = [...document.querySelectorAll('.progress')];
+  let current = -2;
+  function onScroll() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    progress.forEach(p => p.style.transform = `scaleX(${max > 0 ? (y / max).toFixed(4) : 0})`);
+    let on = -1; const bh = phone() ? 54 : 57.6;
+    secs.forEach((s, i) => { if (y + bh + 80 >= s.offsetTop) on = i; });
+    if (max > 0 && y >= max - 2) on = CHAPTERS.length - 1;
+    if (on === current) return; current = on;
+    document.querySelectorAll('.chapters a, .sheet a[href^="#"]').forEach(a => { const i = CHAPTERS.findIndex(c => '#' + c[1] === a.getAttribute('href')); a.setAttribute('aria-current', i === on ? 'true' : 'false'); });
+    const link = on >= 0 ? chapters.querySelectorAll('a')[on] : null;
+    if (link) { mark.style.left = link.offsetLeft + 'px'; mark.style.width = link.offsetWidth + 'px'; mark.style.opacity = 1; } else mark.style.opacity = 0;
+    nowLabel.innerHTML = on >= 0 ? `<b>${pad2(on + 1)}</b> ${CHAPTERS[on][0]}` : 'Overview';
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // scaled stages
+  const scales = [...document.querySelectorAll('.scale')];
+  function fit() { scales.forEach(b => { const w = +b.dataset.w, h = +b.dataset.h, s = Math.min(1, b.clientWidth / w); const st = b.firstElementChild; st.style.width = w + 'px'; st.style.height = h + 'px'; st.style.transform = `scale(${s})`; b.style.height = (h * s) + 'px'; }); }
+  addEventListener('resize', () => { fit(); current = -2; onScroll(); });
+
+  // ---------------- 01 · market dots ----------------
+  {
+    const cols = 100, rows = 25, sp = 10.6, r = 2.3, groups = { o: [], h: [], b: [], g: [] };
+    for (let i = 0; i < 2499; i++) { const c = Math.floor(i / rows), rr = i % rows, x = c * sp + r, y = rr * sp + r; const k = i < 688 ? 'h' : i < 828 ? 'b' : i < 908 ? 'g' : 'o'; groups[k].push(`M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`); }
+    const W = ((cols - 1) * sp + 2 * r).toFixed(1), H = ((rows - 1) * sp + 2 * r).toFixed(1), ix = (99 * sp + r).toFixed(1), iy = (24 * sp + r).toFixed(1);
+    const calls = { all: ['0.04%', 'IKC · one dot in 2,500'], haldiram: ['27.5%', 'Haldiram’s · about 688 dots in 2,500'], bikaji: ['5.6%', 'Bikaji · about 140 dots in 2,500'], gopal: ['3.2%', 'Gopal Snacks · about 80 dots in 2,500'], ikc: ['0.04%', 'IKC · one dot in 2,500: a trusted name with room to grow'] };
+    const items = [['haldiram', '#0A4E8A', '27.5%', 'Haldiram’s'], ['bikaji', '#0474BA', '5.6%', 'Bikaji'], ['gopal', '#3FA9E0', '3.2%', 'Gopal Snacks'], ['ikc', '#7FE0FF', '0.04%', 'IKC']];
+    const box = $('#dots');
+    box.innerHTML = `<div class="top">${Object.entries(calls).map(([k, v]) => `<div class="call" data-k="${k}" style="opacity:${k === 'all' ? 1 : 0}"><b>${v[0]}</b><span>${v[1]}</span></div>`).join('')}</div>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2,500 dots, one per 0.04% of India's snack market: Haldiram's 27.5%, Bikaji 5.6%, Gopal Snacks 3.2%, IKC one dot">
+        <path data-g="o" fill="#1B2735" d="${groups.o.join('')}"/><path data-g="h" fill="#0A4E8A" d="${groups.h.join('')}"/><path data-g="b" fill="#0474BA" d="${groups.b.join('')}"/><path data-g="g" fill="#3FA9E0" d="${groups.g.join('')}"/>
+        <circle cx="${ix}" cy="${iy}" r="9" fill="none" stroke="#00A7E1" stroke-width="1.2"/><circle cx="${ix}" cy="${iy}" r="3.4" fill="#7FE0FF"/></svg>
+      <div class="legend">${items.map(i => `<button class="lg" data-k="${i[0]}" type="button"><i style="background:${i[1]}"></i><b>${i[2]}</b>${i[3]}</button>`).join('')}<span class="hint">Point at a brand to light up its share</span></div>`;
+    const map = { haldiram: 'h', bikaji: 'b', gopal: 'g' };
+    function set(k) {
+      box.querySelectorAll('.call').forEach(c => c.style.opacity = c.dataset.k === k ? 1 : 0);
+      box.querySelectorAll('path[data-g]').forEach(p => p.style.opacity = k === 'all' || p.dataset.g === map[k] ? 1 : .18);
+      box.querySelectorAll('.lg').forEach(l => { l.classList.toggle('on', l.dataset.k === k); l.classList.toggle('dim', k !== 'all' && l.dataset.k !== k); });
+    }
+    box.querySelectorAll('.lg').forEach(l => choose(l, () => set(l.dataset.k)));
+    box.querySelector('.legend').addEventListener('pointerleave', () => fine && set('all'));
+  }
+
+  // ---------------- 02 · steps ----------------
+  const STEPS = [['Secondary research', 'FMCG and snack market data, IKC’s 60-year history, its competitors, and readings on design audits.'], ['Primary research', '21 interviews, 7 structured and 14 on the floor, with observation across 11 divisions from inward to dispatch.'], ['Data analysis', '175 statements coded and cross-checked between partners, managers, the floor and process maps.'], ['Data synthesis', '16 topics became 6 themes, 10 findings and 5 insights.'], ['Solutioning', 'Five insights traced to three organisational gaps, each answered with a solution.'], ['Appreciative inquiry', 'Each gap set against a strength IKC already has: discover, dream, design, destiny.'], ['Business model analysis', 'Today’s business model set against the one a 2031 listing needs, plus a Lean Canvas for travellers.'], ['Roadmap', 'Two tracks over five years, the organisation and the market, with a pilot at every step.']];
+  {
+    const st = $('#steps'), CX = 608, CY = 520, R = 400, GAP = 36;
+    const nodes = STEPS.map((_, i) => { const a = Math.PI * (1 - i / 7); return { a, x: CX + R * Math.cos(a), y: CY - R * Math.sin(a) }; });
+    let ticks = ''; for (let i = 0; i <= 96; i++) { const a = Math.PI * (1 - i / 96), c = Math.cos(a), s = Math.sin(a), r2 = i % 8 === 0 ? 384 : 360; ticks += `M${(CX + 300 * c).toFixed(1)} ${(CY - 300 * s).toFixed(1)}L${(CX + r2 * c).toFixed(1)} ${(CY - r2 * s).toFixed(1)}`; }
+    let svg = `<svg width="1216" height="620" viewBox="0 0 1216 620" style="position:absolute;left:0;top:0;overflow:visible"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22A9EA"/><stop offset=".55" stop-color="#0474BA"/><stop offset="1" stop-color="#0A3F88"/></linearGradient></defs>
+      <path d="${ticks}" stroke="url(#ag)" stroke-width="1.6" fill="none" opacity=".75"/><path d="M${CX - R} ${CY} A${R} ${R} 0 0 1 ${CX + R} ${CY}" stroke="#00A7E1" stroke-dasharray="2 5" fill="none"/>`;
+    nodes.forEach(n => svg += `<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="7" fill="#040C18" stroke="#00A7E1" stroke-width="1.5"/>`);
+    nodes.forEach((n, i) => svg += `<g class="ring" data-i="${i}"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="16" fill="none" stroke="#7FE0FF" stroke-width="1.4"/><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="7" fill="#7FE0FF"/></g>`);
+    st.innerHTML = svg + '</svg>';
+    nodes.forEach((n, i) => {
+      const c = Math.cos(n.a), ax = CX + (R + GAP) * c, ay = CY - (R + GAP) * Math.sin(n.a), mode = c < -.3 ? 'r' : c > .3 ? 'l' : 'c';
+      const lab = el(`<div class="node" data-i="${i}" style="text-align:${mode === 'r' ? 'right' : mode === 'l' ? 'left' : 'center'}"><b>${pad2(i + 1)}</b><span>${STEPS[i][0]}</span></div>`);
+      st.appendChild(lab); const w = 200, h = lab.offsetHeight || 46;
+      lab.style.left = (mode === 'r' ? ax - w : mode === 'l' ? ax : ax - w / 2) + 'px'; lab.style.top = (mode === 'c' ? ay - h : ay - h / 2) + 'px';
+    });
+    st.appendChild(el(`<div class="centre on" data-i="-1" style="top:300px"><div class="field" style="margin:0 auto"><div><b>11</b><span>divisions observed</span></div><div><b>21</b><span>interviews</span></div><div><b>3</b><span>research lenses: market, customer, organisation</span></div></div><p class="phase" style="margin-top:28px">Ethnography · fly-on-the-wall · sketchnoting · role-play</p><p class="hint" style="margin-top:22px">Point at a step to see what it involved</p></div>`));
+    STEPS.forEach((s, i) => st.appendChild(el(`<div class="centre" data-i="${i}"><div class="num">${pad2(i + 1)}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`)));
+    function set(i) {
+      st.classList.toggle('picked', i >= 0);
+      st.querySelectorAll('.node').forEach(n => n.classList.toggle('on', +n.dataset.i === i));
+      st.querySelectorAll('.ring').forEach(n => n.classList.toggle('on', +n.dataset.i === i));
+      st.querySelectorAll('.centre').forEach(n => n.classList.toggle('on', +n.dataset.i === i));
+    }
+    st.querySelectorAll('.node').forEach(n => choose(n, () => set(+n.dataset.i)));
+    // phone: a list that opens
+    $('#msteps').innerHTML = `<ol class="msteps">${STEPS.map((s, i) => `<li><button type="button"><b>${pad2(i + 1)}</b><span>${s[0]}</span></button><div class="more"><p>${s[1]}</p></div></li>`).join('')}</ol>
+      <div class="mfield"><div><b>11</b><span>divisions observed</span></div><div><b>21</b><span>interviews</span></div><div><b>3</b><span>research lenses</span></div></div>`;
+    $('#msteps').querySelectorAll('li').forEach(li => li.querySelector('button').addEventListener('click', () => { const o = !li.classList.contains('on'); $('#msteps').querySelectorAll('li').forEach(x => x.classList.remove('on')); li.classList.toggle('on', o); }));
+  }
+
+  // ---------------- 02 · threads, with statements flowing to gaps ----------------
+  {
+    const xs = [0, 243, 486, 730, 973, 1200], n = [30, 16, 6, 10, 5, 3], sp = [200, 150, 60, 104, 52, 30], cy = 110;
+    const pos = n.map((c, i) => Array.from({ length: c }, (_, k) => cy - sp[i] / 2 + (c > 1 ? k * sp[i] / (c - 1) : sp[i] / 2)));
+    const col = ['#0A4E8A', '#0474BA', '#1E9BE0', '#3FBEF0', '#7FE0FF'], op = [.5, .55, .6, .65, .8];
+    let g = '';
+    for (let i = 0; i < 5; i++) {
+      const a = pos[i], b = pos[i + 1], x1 = xs[i], x2 = xs[i + 1], mx = (x1 + x2) / 2, pairs = new Set();
+      for (let k = 0; k < a.length; k++) pairs.add(k + '-' + Math.round(k * (b.length - 1) / Math.max(1, a.length - 1)));
+      for (let j = 0; j < b.length; j++) pairs.add(Math.round(j * (a.length - 1) / Math.max(1, b.length - 1)) + '-' + j);
+      let d = ''; pairs.forEach(p => { const [k, j] = p.split('-').map(Number); d += `M${x1} ${a[k]}C${mx} ${a[k]} ${mx} ${b[j]} ${x2} ${b[j]}`; });
+      g += `<path d="${d}" fill="none" stroke="${col[i]}" stroke-opacity="${op[i]}" stroke-width="1"/>`;
+    }
+    let knots = '';
+    for (let i = 0; i < 6; i++) { const r = i === 0 ? 1.8 : i === 5 ? 5.5 : 3, f = i === 5 ? '#7FE0FF' : col[Math.min(i, 4)]; knots += pos[i].map(y => `<circle cx="${xs[i]}" cy="${y}" r="${r}" fill="${f}"/>`).join(''); }
+    knots += pos[5].map(y => `<circle cx="1200" cy="${y}" r="11" fill="none" stroke="#7FE0FF" stroke-opacity=".55"/>`).join('');
+    const guides = `<path d="M243 -40V230M486 -40V230M730 -40V230M973 -40V230" stroke="rgba(234,244,251,.12)"/>`;
+    const labs = [['175', 'statements coded', 0], ['16', 'topics', 243], ['6', 'themes', 486], ['10', 'findings', 730], ['5', 'insights', 973], ['3', 'gaps', 1200]];
+    const box = $('#threads');
+    box.innerHTML = `<div class="labels">${labs.map((l, i) => `<div class="fs${i === 5 ? ' last' : ''}" style="left:${(l[2] / 1216 * 100).toFixed(3)}%"><b>${l[0]}</b><span>${l[1]}</span></div>`).join('')}</div>
+      <svg viewBox="-8 -40 1232 280" role="img" aria-label="175 statements gather into 16 topics, 6 themes, 10 findings, 5 insights and 3 gaps">${guides}${g}${knots}<g id="flow"></g></svg><p class="mob tcap">175 statements → 16 topics → 6 themes → 10 findings → 5 insights → 3 gaps</p>`;
+    const flow = box.querySelector('#flow'), P = 14, routes = [];
+    for (let i = 0; i < P; i++) { let k = Math.round(i * 29 / (P - 1)); const r = [k]; for (let s = 0; s < 5; s++) { k = Math.round(k * (n[s + 1] - 1) / Math.max(1, n[s] - 1)); r.push(k); } routes.push(r); }
+    flow.innerHTML = routes.map(() => `<circle r="4" fill="#CFF4FF" style="filter:drop-shadow(0 0 5px #7FE0FF)"/>`).join('');
+    const dots = [...flow.children];
+    function at(r, u) { const s = Math.min(4, Math.floor(u * 5)), t = u * 5 - s, x1 = xs[s], x2 = xs[s + 1], mx = (x1 + x2) / 2, ya = pos[s][r[s]], yb = pos[s + 1][r[s + 1]]; const b = (p0, p1, p2, p3) => (1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t * t * p2 + t ** 3 * p3; return [b(x1, mx, mx, x2), b(ya, ya, yb, yb)]; }
+    const LOOP = 4800; let visible = false, t0 = performance.now();
+    function frame(now) {
+      if (visible) dots.forEach((d, i) => { const u = (((now - t0) / LOOP) + i / P) % 1, [x, y] = at(routes[i], u); d.setAttribute('cx', x.toFixed(1)); d.setAttribute('cy', y.toFixed(1)); d.style.opacity = u < .03 ? 0 : u < .08 ? (u - .03) / .05 : u > .95 ? 0 : u > .9 ? (.95 - u) / .05 : 1; });
+      requestAnimationFrame(frame);
+    }
+    if (reduce) dots.forEach(d => d.style.opacity = 0);
+    else { new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting)).observe(box); requestAnimationFrame(frame); }
+  }
+
+  // ---------------- 03 · topics ----------------
+  const TOPICS = [{"title":"Decisions and follow-up","by":"Partners, managers and boards","q":[["About 70% of his time goes on coordination rather than strategy","Pragnesh sir"],["Staff need reminders; a 12-day gap in follow-up led to no pouch stock","Pragnesh sir"],["She checks with the partners before stopping material or changing orders","Snehal"],["He takes no independent decisions and does not want authority","Bharat bhai"],["Supervisors say workers don’t listen to them; the same message from Nishit sir lands better","Nishit sir"]]},{"title":"Records and systems","by":"Partners, managers and boards","q":[["Daily reporting is on sheets, forms and spoken word, with no software","Chintak sir"],["Two systems are used, entries are duplicated by hand, and only he has delete rights","Bharat bhai"],["Finished goods waiting for a label are not shown separately in the system, so he checks physically","Umesh bhai"],["Bakery goods come in without a goods-received note","Process map"],["There is no record of labels printed per day, and no written expiry report","Process map"]]},{"title":"Vendors and purchasing","by":"Mostly Umesh bhai, Pragnesh sir and Bharat bhai","q":[["He follows up with vendors by phone every morning","Umesh bhai"],["Pouches need 21+ days, zippers about a month, boxes about 7 days","Pragnesh sir"],["Vendors refuse returns and issue debit notes (one example was about ₹44,000)","Umesh bhai"],["Input prices rise often, so bill prices differ from purchase orders","Bharat bhai"],["Partners step in with vendors because supervisors lack vendor-handling skill","Pragnesh sir"]]},{"title":"Planning, seasons and urgent orders","by":"Nishit sir, Umesh bhai, Snehal and boards","q":[["Urgent orders stop the second packing, and regular orders slip about 4 days","Nishit sir"],["US export orders get the first slot, and local production is paused","Snehal"],["Minimum order quantities are revised roughly every 2 months","Umesh bhai"],["Ready-to-eat items are ordered a month ahead: “prediction, not fixed”","Umesh bhai"],["Store orders arrive at inconsistent times","Process map"]]},{"title":"Why workers stay or leave, and relationships","by":"All three tiers","q":[["She stays because the work is easy and her children encourage her","Rina"],["She doesn’t want to leave because a new place means learning new things","Narmada (10 years)"],["She doesn’t know her co-workers because so many come and go","Narmada"],["4–5 supervisors recently left for government and police jobs","Umesh bhai"],["Good workers and supervisors leave mainly for higher pay","Chintak sir"]]},{"title":"Money and costs","by":"Pragnesh sir, Bharat bhai and Ankit sir","q":[["Revenue and cash flow are his key metrics; collection and payment are the main worry","Pragnesh sir"],["Money flow is fine, with no stuck cash","Bharat bhai"],["Marketing is roughly 3–4% of revenue, with no formal budget","Ankit sir"],["Air freight is not viable, so exports go by sea","Pragnesh sir"]]},{"title":"Taste, recipe and quality","by":"Nishit sir, Ankit sir, Umesh bhai and boards","q":[["He tastes about 25 items a day: “grandmother, father, now me”","Nishit sir"],["The recipe is adjusted in monsoon; this was learnt by trial and error, and staff don’t know when to change it","Nishit sir"],["Recipes are not shared with job-workers","Nishit sir"],["Taste has stayed the same for 15–25 years","Ankit sir"],["A written recipe exists per batch (20 kg flour, about 11 kg water, oil, masala)","Process map"]]},{"title":"Customers, brand and gifting","by":"Ankit sir and the researchers’ store visit","q":[["Brand pitch: started in 1965, third generation, khakhra as the gift from Ahmedabad","Ankit sir"],["The “Shorts” pack (200 g) is aimed at Gen Z and kids","Ankit sir"],["A premium tin combo is used for weddings and gifting","Ankit sir"],["About 25,000 regular customers a year is an estimate with no data behind it","Ankit sir"],["At the store, three packets and no cue about which to choose","Researchers"]]},{"title":"Joining, training and language","by":"All three tiers","q":[["She was asked only to bring her Aadhaar card on day one","Rita"],["Training takes 1–2 hours, and new workers go straight onto the line","Snehal"],["8 days in, she learnt by watching the other women: “easy work”","Sarita"],["She has worked here about 5 years and doesn’t understand the local language","Rina"],["She heard of the job through her husband and brought her daughter in","Narmada"]]},{"title":"Production capacity and labour","by":"Partners, Chintak sir and boards","q":[["Production can’t keep pace with outlet demand because most products are handmade","Ankit sir"],["About 80 women are needed against 55–65 available","Nishit sir (citing Snehal)"],["A new machine reduced the women needed per line from about 15 to 10–11","Nishit sir"],["About 17,000 khakhra a day, about 8,000 of them handmade","Nishit sir + process map"],["The labour contractor can supply about 25 women within a week","Chintak sir"]]},{"title":"Outlets and franchise","by":"Mostly Ankit sir","q":[["Estimated daily footfall ranges from about 300–400 (Stadium) to 30–60 (newer outlets)","Ankit sir"],["Franchisees are picked by questionnaire, then a personal meeting with no explicit criteria","Ankit sir"],["Franchisees feel under-supplied","Ankit sir"],["Staff at the owner-run Adalaj outlet were absent or less approachable","Researchers"]]},{"title":"Succession, vision, ownership and compliance","by":"Chintak sir, Snehal, Bharat bhai and boards","q":[["Each department has a backup, but if both are absent he sits in himself; he has never taken long leave","Chintak sir"],["He is 53, expects 8–10 more working years, and no successor is named","Chintak sir"],["The 5-year vision is confidential (“top secret”); he thinks in 10 years; he did not confirm the IPO goal Pragnesh sir mentioned","Chintak sir"],["The company has four legal entities","History board"],["A monthly consultant corrects registers for audit","Snehal"]]},{"title":"Exports","by":"Pragnesh sir, Nishit sir and Snehal","q":[["A missed container can cost lakhs; machines are stopped to finish loading","Pragnesh sir"],["He quotes longer lead times as a buffer and says production has never missed a container","Nishit sir"]]},{"title":"Product range","by":"Boards only","q":[["About 211 items across about 16 categories","Product board"],["Pickles, mukhvas, papad and chikki appear to be traded or made by job-workers","Product board (researchers’ reading)"],["Some incoming packs carry another brand’s price label","Process map"],["Khakhra is moved by trolley first, and other items wait","Process map"]]},{"title":"Pay and discipline","by":"All three tiers","q":[["There is no reward or penalty system, because penalising might make people leave","Pragnesh sir"],["Bag counts are recorded, but pay is fixed at about ₹12,000 a month","Process map"],["Two years in, she doesn’t know how much she is paid","Rita"],["Discipline is informal: he explains “lovingly” once or twice","Chintak sir"]]},{"title":"Complaints","by":"Nishit sir, Chintak sir, Umesh bhai and boards","q":[["A single complaint is ignored; repeats (2–5 times) lead to a production change","Nishit sir"],["Outlets send a daily complaint slip; the customer-care number rings with him","Chintak sir"],["About half of complaints are solved by asking for details","Umesh bhai"],["Store complaints go to Umesh bhai, then the partners; whether the store hears back is unknown","Process map"]]}];
+  {
+    const pos = [[299, 189, 182], [141, 256, 148], [494, 144, 142], [474, 339, 142], [234, 64, 132], [272, 392, 126], [384, 39, 112], [634, 304, 112], [526, 16, 108], [86, 131, 108], [648, 148, 104], [128, 428, 104], [26, 276, 88], [46, 386, 88], [680, 460, 80], [433, 488, 74]];
+    const short = ['Decisions and follow-up', 'Records and systems', 'Vendors and purchasing', 'Planning, seasons and urgent orders', 'Why workers stay or leave', 'Money and costs', 'Taste, recipe and quality', 'Customers, brand and gifting', 'Production capacity and labour', 'Joining, training and language', 'Succession, vision and compliance', 'Outlets and franchise', 'Exports', 'Product range', 'Pay and discipline', 'Complaints'];
+    const cnt = [42, 28, 26, 26, 22, 20, 16, 16, 15, 15, 14, 14, 10, 10, 8, 7];
+    const st = $('#topics');
+    st.innerHTML = pos.map((p, i) => `<button class="bub" type="button" data-i="${i}" style="left:${p[0]}px;top:${p[1]}px;width:${p[2]}px;height:${p[2]}px"><i class="halo"></i><b>${cnt[i]}</b><span>${short[i]}</span></button>`).join('') + `<div class="panel"><div class="swap" id="tp"></div><p class="hint" style="margin-top:16px">Point at any circle to read its statements</p></div>`;
+    const panelHtml = i => { const t = TOPICS[i]; return `<span class="count">${cnt[i]}</span><p class="small" style="color:var(--cyan)">Topic ${pad2(i + 1)} of 16 · what was said</p><h3>${t.title}</h3><p class="by">Raised by ${t.by}</p>${t.q.map(q => `<div class="qt"><p>${q[0]}</p><span>${q[1]}</span></div>`).join('')}`; };
+    let cur = -1, timer;
+    function set(i) {
+      if (i === cur) return; cur = i;
+      st.querySelectorAll('.bub').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+      const tp = $('#tp'); tp.classList.add('out'); clearTimeout(timer);
+      timer = setTimeout(() => { tp.innerHTML = panelHtml(i); tp.classList.remove('out'); }, reduce ? 0 : 180);
+    }
+    st.querySelectorAll('.bub').forEach(b => choose(b, () => set(+b.dataset.i)));
+    $('#tp').innerHTML = panelHtml(0); cur = 0; st.querySelector('.bub').classList.add('on');
+    // phone
+    const m = $('#mtopics');
+    m.innerHTML = `<div class="mtabs">${short.map((s, i) => `<button type="button" data-i="${i}" class="${i ? '' : 'on'}">${cnt[i]} · ${s}</button>`).join('')}</div><div class="mcard swap" id="mtp"></div>`;
+    const mset = i => { m.querySelectorAll('.mtabs button').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); const t = TOPICS[i]; $('#mtp').innerHTML = `<h3>${t.title}</h3><p class="by" style="margin:6px 0 0;color:var(--dim)">Raised by ${t.by}</p>${t.q.map(q => `<div class="qt"><p>${q[0]}</p><span>${q[1]}</span></div>`).join('')}`; };
+    m.querySelectorAll('.mtabs button').forEach(b => b.addEventListener('click', () => mset(+b.dataset.i))); mset(0);
+  }
+
+  // ---------------- 05 · insights to gaps ----------------
+  {
+    const INS = ['People, not systems', 'A palate, not a standard', 'Easy, not family', 'Ambition outruns capacity', 'The missing customer voice'];
+    const GAPS = [['GAP 01 · FROM INSIGHTS 01 · 02 · 03', 'Capability and information are concentrated in a few people: a deadlock that leads to micro-management.', 28, [0, 1, 2]], ['GAP 02 · FROM INSIGHT 04', 'Growth planning runs ahead of capability, capacity and working style.', 236, [3]], ['GAP 03 · FROM INSIGHTS 02 · 05', 'No customer research or CX strategy to segment and deepen the market.', 366, [1, 4]]];
+    const EV = [[['~70%', 'of a partner’s time goes on coordination and chasing'], ['4', 'people are single points of failure'], ['0', 'rewards or penalties tied to ownership'], ['“Bharat bhai takes no independent decisions”', '“Some staff doing labelling and scanning cannot read”']],
+      [['12 → 15', 'outlets in six months, with 20+ on the boards'], ['55–65', 'women on the line, against ~80 needed'], ['5-yr', 'IPO goal, not confirmed by every partner'], ['“Production can’t keep pace with outlet demand because most products are handmade”', '“Newer outlets see 30–60 visitors a day, against 300–400 at Stadium”']],
+      [['6', 'customer interviews in the whole evidence base'], ['~25,000', 'customers a year, a self-admitted guess'], ['4', 'findings on customer segmentation'], ['“New items are approved by tasting”', '“Brand pitch: started in 1965, third generation, khakhra as the gift from Ahmedabad”']]];
+    const links = [[340, 262, 1], [160, 396, 2], [430, 396, 2], [70, 70, 0], [160, 70, 0], [250, 70, 0]];
+    const st = $('#trace');
+    let svg = `<svg class="tr" width="1216" height="470" viewBox="0 0 1216 470" style="position:absolute;left:0;top:0">`;
+    links.forEach(l => svg += `<path data-g="${l[2]}" d="M360 ${l[0]} C 560 ${l[0]}, 560 ${l[1]}, 740 ${l[1]}" stroke-opacity=".55" stroke-width="1.4"/>`);
+    svg += `<g fill="#0A5AA6" stroke="#FFFFFF" stroke-width="1.4">${[70, 160, 250, 340, 430].map(y => `<circle cx="360" cy="${y}" r="4"/>`).join('')}${[70, 262, 396].map(y => `<circle cx="740" cy="${y}" r="5"/>`).join('')}</g></svg>`;
+    st.innerHTML = svg + INS.map((t, i) => `<div class="ins on" data-i="${i}" style="top:${40 + i * 90}px"><b>${pad2(i + 1)}</b><span>${t}</span></div>`).join('') +
+      GAPS.map((g, i) => `<div class="gap on" data-g="${i}" style="top:${g[2]}px"><span class="big">${pad2(i + 1)}</span><span class="gn">${g[0]}</span><p>${g[1]}</p></div>`).join('') +
+      `<p class="evhead">Evidence</p><div class="evline"></div><div class="evb on" data-g="-1"><p class="hint" style="margin:0">Point at a gap, or an insight, to open the evidence behind it</p></div>` +
+      EV.map((e, g) => `<div class="evb" data-g="${g}"><div class="evs"><b>${e[0][0]}</b><span>${e[0][1]}</span></div><div class="evs"><b>${e[1][0]}</b><span>${e[1][1]}</span></div><div class="evs"><b>${e[2][0]}</b><span>${e[2][1]}</span></div><div class="evq"><p>${e[3][0]}</p><p>${e[3][1]}</p></div></div>`).join('');
+    const insGap = [0, 0, 0, 1, 2];
+    function set(g) {
+      st.querySelectorAll('.tr path').forEach(p => { const on = +p.dataset.g === g; p.setAttribute('stroke-opacity', g < 0 ? .55 : on ? 1 : .16); p.setAttribute('stroke-width', g < 0 ? 1.4 : on ? 2.4 : 1.1); });
+      st.querySelectorAll('.ins').forEach(n => n.classList.toggle('on', g < 0 || GAPS[g][3].includes(+n.dataset.i)));
+      st.querySelectorAll('.gap').forEach(n => n.classList.toggle('on', g < 0 || +n.dataset.g === g));
+      st.querySelectorAll('.evb').forEach(n => n.classList.toggle('on', +n.dataset.g === g));
+    }
+    st.querySelectorAll('.gap').forEach(n => choose(n, () => set(+n.dataset.g)));
+    st.querySelectorAll('.ins').forEach(n => choose(n, () => set(insGap[+n.dataset.i])));
+    // phone
+    const m = $('#mtrace');
+    m.innerHTML = `<ul class="mins">${INS.map((t, i) => `<li data-i="${i}">${pad2(i + 1)} · ${t}</li>`).join('')}</ul><div class="mtabs">${GAPS.map((g, i) => `<button type="button" data-g="${i}">Gap ${pad2(i + 1)}</button>`).join('')}</div><div class="mcard" id="mgap"></div>`;
+    const mset = g => { m.querySelectorAll('.mtabs button').forEach(b => b.classList.toggle('on', +b.dataset.g === g)); m.querySelectorAll('.mins li').forEach(l => l.classList.toggle('on', GAPS[g][3].includes(+l.dataset.i)));
+      const e = EV[g]; $('#mgap').innerHTML = `<h3>${GAPS[g][1]}</h3><div class="mevs">${e.slice(0, 3).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><p style="font-style:italic">${e[3][0]}</p>`; };
+    m.querySelectorAll('.mtabs button').forEach(b => b.addEventListener('click', () => mset(+b.dataset.g))); mset(0);
+  }
+
+  // ---------------- 06 · appreciative inquiry ----------------
+  {
+    const D = [['discover', 'Discover', 'What works today', 'left:270px;top:30px;text-align:center', 'M366 112 A200 200 0 0 1 558 304', [360, 110],
+      `<p class="small" style="color:var(--cyan)">Discover · what works today</p><p class="dq">A legacy of <em>handmade khakhra</em>, skilled women artisans and loyal Gujarati households.</p><p class="note"><span>The positive core</span>Quality, consistency and legacy carry IKC forward.</p>`],
+      ['dream', 'Dream', 'What could be', 'left:586px;top:284px', 'M558 316 A200 200 0 0 1 366 508', [560, 310],
+      `<p class="small" style="color:var(--cyan)">Dream statement</p><p class="dq">“By 2036, IKC stands for <em>Gujarati food across India</em>: publicly listed by 2031, present in every state and on every festive table, and built as a self-sustaining organisation that keeps learning.”</p><p class="note"><span>The mantra</span>“Sell what you gladly can feed your children.”</p>`],
+      ['design', 'Design', 'What should be', 'left:270px;top:536px;text-align:center', 'M354 508 A200 200 0 0 1 162 316', [360, 510],
+      `<p class="small" style="color:var(--cyan)">Design · what should be</p><p class="dq">People systems, <em>live store experiences</em>, partnerships and travel-ready products.</p><ul><li>Employee retention<span>Recognition, induction, a grievance model, factory schools</span></li><li>New revenue streams<span>Travellers, workshops, corporate gifting, pop-ups</span></li><li>Active customer research<span>Feedback boards in stores that feed innovation</span></li></ul>`],
+      ['destiny', 'Destiny', 'What will be', 'left:0;top:284px;width:134px;text-align:right', 'M162 304 A200 200 0 0 1 354 112', [160, 310],
+      `<p class="small" style="color:var(--cyan)">Destiny · what will be</p><p class="dq">An <em>IPO within 5 years</em>, and IKC stores in every state within 10.</p><ul><li>By month 12<span>A unified SOP running in every department</span></li><li>By year 5<span>A self-sustaining organisation: 80% strategy, 20% management</span></li><li>By year 5<span>Inter-state outlets</span></li></ul>`]];
+    const st = $('#ai');
+    st.innerHTML = `<svg width="720" height="640" viewBox="0 0 720 640" style="position:absolute;left:0;top:0"><circle cx="360" cy="310" r="200" fill="none" stroke="rgba(234,244,251,.1)"/>${D.map(d => `<path class="seg" data-k="${d[0]}" d="${d[4]}"/>`).join('')}<circle cx="360" cy="310" r="128" fill="rgba(4,116,186,.12)" stroke="rgba(63,190,240,.4)"/>${D.map(d => `<circle class="dd" data-k="${d[0]}" cx="${d[5][0]}" cy="${d[5][1]}" r="8" stroke="#00A7E1" stroke-width="1.6" style="transition:fill .4s"/>`).join('')}</svg>
+      <div class="core" style="left:250px;top:240px"><b>Positive core</b><span>Quality<br>Consistency<br>Legacy</span></div>
+      ${D.map(d => `<button type="button" class="dlab" data-k="${d[0]}" style="${d[3]}"><b>${d[1]}</b><span>${d[2]}</span></button>`).join('')}
+      ${D.map(d => `<div class="blk" data-k="${d[0]}">${d[6]}</div>`).join('')}`;
+    function set(k) {
+      st.querySelectorAll('.seg').forEach(s => { const on = s.dataset.k === k; s.setAttribute('stroke', on ? '#1E9BE0' : '#3FBEF0'); s.setAttribute('stroke-opacity', on ? 1 : .4); s.setAttribute('stroke-width', on ? 8 : 2); });
+      st.querySelectorAll('.dd').forEach(s => s.setAttribute('fill', s.dataset.k === k ? '#7FE0FF' : '#040C18'));
+      st.querySelectorAll('.dlab').forEach(s => s.classList.toggle('on', s.dataset.k === k));
+      st.querySelectorAll('.blk').forEach(s => s.classList.toggle('on', s.dataset.k === k));
+    }
+    st.querySelectorAll('.dlab').forEach(b => choose(b, () => set(b.dataset.k))); set('dream');
+    const m = $('#mai');
+    m.innerHTML = `<div class="mtabs">${D.map(d => `<button type="button" data-k="${d[0]}">${d[1]}</button>`).join('')}</div><div class="mcard blkm" id="maic"></div>`;
+    const mset = k => { m.querySelectorAll('.mtabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); $('#maic').innerHTML = D.find(d => d[0] === k)[6].replace('class="dq"', 'class="dq" style="font:300 22px/1.35 Outfit,sans-serif;color:#fff;margin:12px 0 0"'); };
+    m.querySelectorAll('.mtabs button').forEach(b => b.addEventListener('click', () => mset(b.dataset.k))); mset('dream');
+  }
+
+  // ---------------- 07 · solutions ----------------
+  {
+    const S = [['01', 'Employee retention', '', ['Monthly, half-yearly and annual recognition', 'A short induction for trust and open information', 'A semi-structured grievance model', 'Factory schools for workers’ children'], 'Loyal workers, fuller capacity'],
+      ['02', 'New revenue streams', 'Hypothesis · pilot first', ['A new segment: on-the-go travellers', 'Live khakhra workshops and flavour stations', 'Corporate gifting and brand tie-ups', 'Pop-up stores in malls and at events'], 'Revenue for the 5-year IPO'],
+      ['03', 'Active customer research', '', ['Interactive, periodic feedback boards in stores', 'Insights feed innovation, alongside market trends'], 'Customer-led innovation']];
+    const box = $('#cols');
+    box.innerHTML = S.map(s => `<div class="col"><span class="n">${s[0]}</span>${s[2] ? `<span class="pill">${s[2]}</span>` : ''}<h3>${s[1]}</h3><ul>${s[3].map(x => `<li>${x}</li>`).join('')}</ul><div class="out"><span class="small">Outcome</span><b>${s[4]}</b></div></div>`).join('');
+    const cs = [...box.children];
+    cs.forEach(c => choose(c, () => { box.classList.add('picked'); cs.forEach(x => x.classList.toggle('on', x === c)); }));
+    box.addEventListener('pointerleave', () => { if (fine) { box.classList.remove('picked'); cs.forEach(x => x.classList.remove('on')); } });
+  }
+
+  // ---------------- 08 · legacy to listing ----------------
+  {
+    const R = [['Key activities', 'One taster, manual dispatch', 'One person tastes; one-person R&D; dispatch ticked by hand', 'Unified SOPs, tracked digitally', 'Structured induction, recognition cycles and workplace learning'],
+      ['Key resources', 'Four single points of failure', '55–65 women against ~80 needed; registers and WhatsApp', 'People, SOPs, digital systems', 'Induction, recognition, performance tracking and working capital'],
+      ['Revenue streams', 'Khakhra-led, festive spikes', '~60% from khakhra; festivals at 2.5–3× normal sales', 'Corporate and hotel contracts', 'Corporate invoices, hotel supply, pop-up and online sales'],
+      ['Customer segments', 'Core loyalists, 35–40+', 'Gifting buyers and an untested Gen Z; every customer view second-hand', 'Corporates, hotels, travellers', 'B2B segments, out-of-state visitors and short-distance travellers'],
+      ['Value propositions', 'One promise, one palate', '“Same taste since 1965”, resting on one person’s palate', 'A promise per segment', 'Legacy snacks, customisable hampers, travel packs, hotel room snacks']];
+    $('#lrows').innerHTML = `<div class="colheads"><span class="c1">Today, as it runs</span><span></span><span class="c3">Business model innovation · 2031</span></div>` +
+      R.map(r => `<div class="lrow"><span class="lab">${r[0]}</span><div class="t"><b>${r[1]}</b><span>${r[2]}</span></div><div class="bridge" aria-hidden="true"><span class="bar2"></span><span class="start"></span><span class="knot"></span></div><div class="f"><b>${r[3]}</b><span>${r[4]}</span></div></div>`).join('');
+    const leg = $('#leg'), tg = leg.querySelector('.toggle');
+    tg.addEventListener('click', () => { const today = !leg.classList.contains('today'); leg.classList.toggle('today', today); tg.setAttribute('aria-pressed', String(!today)); tg.setAttribute('aria-label', today ? 'Show the 2031 business model' : 'Show the business model today'); });
+  }
+
+  // ---------------- 09 · roadmap ----------------
+  {
+    const PH = [['0–3 months', 0, 228, 'Decisions delegated to supervisors<br>Training and induction<br>Factory day-care set-up', 'Gamified feedback board<br>Workshop space, women hires<br>Weekly feedback analysis'],
+      ['3–6 months', 228, 456, 'Weekly reviews<br>Unified SOP practised<br>Digital tracking set up', 'Corporate and mall tie-ups<br>Pop-up stores set up<br>Feedback shapes products'],
+      ['6–12 months', 456, 912, 'All departments piloted<br>Digitised attendance and performance<br>Yearly recognition and rewards', 'Travel packs and packaging<br>Premium gifting line<br>Research extended to Raj outlets'],
+      ['2–5 years', 912, 1216, '80% strategy, 20% management<br>Loyal employees<br>More new joiners', 'Brand collabs on travel packs<br>Newer flavours<br>Pop-ups across Ahmedabad malls']];
+    const MS = [['Unified SOP written', 'By month 3', 8, 56], ['First pilot run', 'By month 6', 236, 56], ['Unified SOP in all departments', 'By month 12', 632, 56, 260], ['Self-sustaining organisation', 'By year 5', 986, 10], ['Pilot at Stadium store', 'By month 3', 8, 490], ['Hotel collabs, workshop pilot', 'By month 6', 236, 490], ['Pop-up store pilot', 'By month 12', 692, 490], ['Inter-state outlets', 'By year 5', 986, 540]];
+    const star = (x, y) => `<path d="M${x} ${y}l4 9h9l-7 6 3 9-9-6-9 6 3-9-7-6h9z"/>`;
+    const labs = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12', 'Y2', 'Y3', 'Y4', 'Y5'];
+    const st = $('#road');
+    st.innerHTML = `<span class="track">Organisation track · market track</span><div class="tabs">${PH.map((p, i) => `<button type="button" data-i="${i}">${p[0]}</button>`).join('')}</div>
+      <div class="axis"></div><div class="hl"></div>
+      <svg width="1216" height="600" viewBox="0 0 1216 600" style="position:absolute;left:0;top:40px;overflow:visible"><g stroke="#FFFFFF" stroke-width="1" opacity=".8"><path d="M228 72V246M456 72V246M912 72V246M1206 22V246"/><path d="M228 290V420M456 290V420M912 290V420M1206 290V470" stroke-dasharray="3 4"/></g><g fill="#FFFFFF">${star(228, 64)}${star(456, 64)}${star(912, 64)}${star(1206, 14)}</g><g fill="#CFEFFF">${star(228, 420)}${star(456, 420)}${star(912, 420)}${star(1206, 470)}</g></svg>
+      ${labs.map((l, i) => `<span class="tick" style="left:${i * 76}px">${l}</span>`).join('')}
+      ${MS.map(m => `<div class="ms" style="left:${m[2]}px;top:${m[3] + 40}px${m[4] ? `;width:${m[4]}px` : ''}"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}
+      ${PH.map((p, i) => { const w = p[2] - p[1], bx = Math.min(p[1] + 10, 1216 - 290), bw = Math.max(210, Math.min(300, w - 20)); return `<div class="pbox" data-i="${i}" style="left:${bx}px;top:146px;width:${bw}px"><b>${p[0]} · organisation</b><span>${p[3]}</span></div><div class="pbox" data-i="${i}" style="left:${bx}px;top:348px;width:${bw}px"><b>${p[0]} · market</b><span>${p[4]}</span></div>`; }).join('')}`;
+    const hl = st.querySelector('.hl');
+    function set(i) { const p = PH[i]; hl.style.left = p[1] + 'px'; hl.style.width = (p[2] - p[1]) + 'px'; st.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); st.querySelectorAll('.pbox').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); }
+    st.querySelectorAll('.tabs button').forEach(b => choose(b, () => set(+b.dataset.i))); set(1);
+    const m = $('#mroad');
+    m.innerHTML = `<div class="mtabs">${PH.map((p, i) => `<button type="button" data-i="${i}">${p[0]}</button>`).join('')}</div><div class="mcard" id="mph"></div><p class="small" style="margin-top:30px">Milestones</p><ul class="mms">${MS.map(x => `<li>${x[0]}<span>${x[1]}</span></li>`).join('')}</ul>`;
+    const mset = i => { m.querySelectorAll('.mtabs button').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('#mph').innerHTML = `<p class="small">Organisation</p><p>${PH[i][3]}</p><p class="small" style="margin-top:16px">Market</p><p>${PH[i][4]}</p>`; };
+    m.querySelectorAll('.mtabs button').forEach(b => b.addEventListener('click', () => mset(+b.dataset.i))); mset(1);
+  }
+
+  // "Ask me about it": open mail, and copy the address for anyone without a mail app
+  $('#ask').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText('monalivalen@gmail.com').then(() => { $('#copied').textContent = 'monalivalen@gmail.com copied'; setTimeout(() => $('#copied').textContent = '', 3000); }).catch(() => {}); });
+
+  fit(); onScroll();
+  addEventListener('load', () => { fit(); current = -2; onScroll(); });
+  document.fonts && document.fonts.ready.then(() => { fit(); });
+})();
 </script>
 </body>
 </html>
