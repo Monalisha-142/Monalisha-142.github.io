@@ -765,7 +765,8 @@
   .g2-next { inset: 0; }
   .g2-prev { left: 0; top: 6%; width: 22%; height: 9%; z-index: 1; }   /* above the tap-anywhere layer */
   .g2-prev[hidden] { display: none; }
-  .g2-tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 10.4%; display: flex; }
+  .g2-tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 10.4%; display: flex; z-index: 1; }
+  .g2-tabs[hidden] { display: none; }
   .g2-tabs button { position: static; flex: 1; }
   /* what γ is measured on */
   .g2-kpis { margin-top: 28px; }
@@ -1777,7 +1778,7 @@ It’s a free service.</p>
             <div class="tr th" role="row"><span></span><span><span class="gk">β</span>2 &nbsp;·&nbsp; tested in September</span><span><span class="gk">γ</span> &nbsp;·&nbsp; proposed</span><span>why</span></div>
             <div class="tr" role="row"><b>Spaces</b><span class="was">One space in the campus</span><span class="will">2-3 spaces across a campus, and open at diff campuses</span><span class="why">Room for more than one person at a time</span></div>
             <div class="tr" role="row"><b>Slot lengths</b><span class="was">30 or 45 min (60 offered, never picked)</span><span class="will">30, 45 or 90 min</span><span class="why">5 of 10 stayed past their slot; asked for longer</span></div>
-            <div class="tr" role="row"><b>Entry</b><span class="was">Location sent by message; nothing stopped a walk-in</span><span class="will">OTP smart lock, a screening gate and single person entry</span><span class="why">Privacy and safety without staff at the door</span></div>
+            <div class="tr" role="row"><b>Entry</b><span class="was">Location sent by message; nothing stopped a walk-in</span><span class="will">Entry-tone smart lock, a screening gate and single person entry</span><span class="why">Privacy and safety without staff at the door</span></div>
             <div class="tr" role="row"><b>Booking &amp; payment</b><span class="was">Jotform and UPI, then messages typed by hand</span><span class="will">Booking app with live availability; paid at booking; automatic notifications</span><span class="why">No manual checks, no double-booking</span></div>
           </div>
         </div>
@@ -1802,7 +1803,7 @@ It’s a free service.</p>
               <ol>
                 <li><b><i>01</i>Operations lead</b><em>1 person</em><p>Owns schedules, vendors and stock; reviews the dashboard every week.</p></li>
                 <li><b><i>02</i>Cleaning staff</b><em>1 per shift · 2 shifts a day</em><p>Cleans and resets each space in the 10-minute buffer, then places the next guest’s pre-ordered snack and kit.</p></li>
-                <li><b><i>03</i>Bookings &amp; tech</b><em>1 person, part-time</em><p>Runs the booking app, notifications, the OTP lock and home automation; handles guest queries.</p></li>
+                <li><b><i>03</i>Bookings &amp; tech</b><em>1 person, part-time</em><p>Runs the booking app, notifications, the entry-tone lock and home automation; handles guest queries.</p></li>
                 <li><b><i>04</i>Maintenance</b><em>outsourced, on call</em><p>Electrician and gardener for repairs, wiring and the plants.</p></li>
               </ol>
             </div>
@@ -1833,7 +1834,7 @@ It’s a free service.</p>
                 <li>Place the next guest’s pre-ordered snack, self-care kit and water</li>
                 <li>Diffuser refilled; mosquito net checked</li>
                 <li>Home automation reset to default: warm light, low sound</li>
-                <li>Mark the space ready in the team app; the OTP lock re-arms</li>
+                <li>Mark the space ready in the team app; the entry-tone lock re-arms</li>
               </ul>
             </div>
             <div>
@@ -1856,7 +1857,7 @@ It’s a free service.</p>
             <li style="--c: #b5523b"><span class="dot"><svg viewBox="0 0 28 28" stroke="#B5523B" stroke-width="1.52"><path d="M22.17 5.83H5.83A2.33 2.33 0 0 0 3.5 8.17v14a2.33 2.33 0 0 0 2.33 2.33h16.34a2.33 2.33 0 0 0 2.33-2.33v-14a2.33 2.33 0 0 0-2.33-2.34ZM3.5 11.67h21M9.33 3.5v4.67M18.67 3.5v4.67M9.33 17.5l2.34 2.33 4.66-4.66"/></svg></span><span class="role">student</span><b>Pick a slot in the app</b><p>Date, time, 30 / 45 / 90 min; set light, ambience and sound</p></li>
             <li style="--c: #b5523b"><span class="dot"><svg viewBox="0 0 28 28" stroke="#B5523B" stroke-width="1.52"><path d="M5.83 9.33h16.34l-1.75 14H7.58zM9.33 9.33V7a4.67 4.67 0 0 1 9.34 0v2.33"/></svg></span><span class="role">student</span><b>Add a treat, pay</b><p>Snack or drink, paid by UPI at booking</p></li>
             <li style="--c: #7f8c6b"><span class="dot"><svg viewBox="0 0 28 28" stroke="#7F8C6B" stroke-width="1.52"><path d="M4.67 5.83h18.66v12.84H10.5l-5.83 4.66zM9.33 11.67 11.67 14l4.66-4.67"/></svg></span><span class="role">automatic</span><b>Confirmation</b><p>Booking summary on WhatsApp, instantly</p></li>
-            <li style="--c: #7f8c6b"><span class="dot"><svg viewBox="0 0 28 28" stroke="#7F8C6B" stroke-width="1.52"><path d="M14 24.5s-7-6.42-7-12.83a7 7 0 0 1 14 0c0 6.41-7 12.83-7 12.83Z"/><circle cx="14" cy="11.67" r="2.33"/></svg></span><span class="role">automatic</span><b>OTP &amp; directions</b><p>Sent before the slot; the OTP opens the lock</p></li>
+            <li style="--c: #7f8c6b"><span class="dot"><svg viewBox="0 0 28 28" stroke="#7F8C6B" stroke-width="1.52"><path d="M14 24.5s-7-6.42-7-12.83a7 7 0 0 1 14 0c0 6.41-7 12.83-7 12.83Z"/><circle cx="14" cy="11.67" r="2.33"/></svg></span><span class="role">automatic</span><b>Entry tone &amp; directions</b><p>Ready before the slot; the tone opens the lock</p></li>
             <li style="--c: #c9785c"><span class="dot"><svg viewBox="0 0 28 28" stroke="#C9785C" stroke-width="1.52"><path d="M4.67 23.33V10.5L14 4.67l9.33 5.83v12.83M10.5 23.33v-7h7v7"/></svg></span><span class="role">staff</span><b>Cleaned &amp; ready</b><p>Cleaning staff resets the space in the buffer</p></li>
             <li style="--c: #7f8c6b"><span class="dot"><svg viewBox="0 0 28 28" stroke="#7F8C6B" stroke-width="1.52"><path d="m14 3.5 3.03 6.53 7 .82-5.25 4.67 1.52 7-6.3-3.62-6.3 3.62 1.52-7-5.25-4.67 7-.82z"/></svg></span><span class="role">automatic</span><b>Exit, thanks &amp; rating</b><p>Soft exit alarm, a gratitude message, a referral coupon</p></li>
           </ol>
@@ -1883,7 +1884,7 @@ It’s a free service.</p>
           </div>
           <div class="g2-phone">
             <span>
-              <img class="on" src="service-design-v2/g-book2-1.jpg" width="700" height="1517" alt="Welcome: offspace, small spaces, big change, three quiet spaces on campus, and a Book a moment button">
+              <img class="on" src="service-design-v2/g-book2-1.jpg" width="700" height="1517" alt="Welcome: offspace, small spaces, big change, quiet spaces on campus, and a Book a moment button">
               <img src="service-design-v2/g-book2-2.jpg" width="700" height="1517" alt="Log in: email or mobile number and password, or continue with Google, Apple or a phone code" loading="lazy" data-back>
               <img src="service-design-v2/g-book2-3.jpg" width="700" height="1517" alt="Locate: finding the quiet nearest to you, with Space A and Space B on a radar map and a request to use location" loading="lazy">
               <img src="service-design-v2/g-book2-4.jpg" width="700" height="1517" alt="Nearest: Library courtyard, Space C, a 2 minute walk; the next slot at 4:30 pm; the studio terrace and the tunnel nearby" loading="lazy">
@@ -1913,21 +1914,27 @@ It’s a free service.</p>
               <div class="tr" role="row"><span role="cell">Share of capacity booked</span><span role="cell">—</span><span role="cell">more than half</span></div>
               <div class="tr" role="row"><span role="cell">After-visit rating</span><span role="cell">—</span><span role="cell">4 out of 5 or more</span></div>
             </div>
-            <p class="g2-hint">Tap anywhere on the phone to move through a shift → (sample data)</p>
+            <p class="g2-hint">Tap the tabs to switch pages, or anywhere else to move through a shift → (sample data)</p>
           </div>
           <div class="g2-phone">
             <span>
               <img class="on" src="service-design-v2/g-team2-1.jpg" width="700" height="1517" alt="Team app, Start shift: good evening Ravi, shift 2 from 5 pm to 1 am, all 3 spaces, 2 handover notes" loading="lazy">
-              <img src="service-design-v2/g-team2-2.jpg" width="700" height="1517" alt="Team app, Today: 38 booked, 84% of capacity, 4.6 rating; reset Space C before Kabir at 5:25; the guests coming up" loading="lazy">
-              <img src="service-design-v2/g-team2-3.jpg" width="700" height="1517" alt="Team app, Spaces: Space A ready, Space B in use, Space C ending, and the reset queue" loading="lazy">
+              <img src="service-design-v2/g-team2-2.jpg" width="700" height="1517" alt="Team app, Today: 38 booked, 84% of capacity, 4.6 rating; reset Space C before Kabir at 5:25; the guests coming up" loading="lazy" data-tabs>
+              <img src="service-design-v2/g-team2-3.jpg" width="700" height="1517" alt="Team app, Spaces: Space A ready, Space B in use, Space C ending, and the reset queue" loading="lazy" data-tabs>
               <img src="service-design-v2/g-team2-4.jpg" width="700" height="1517" alt="Team app, Space live: Space C locked from inside, 2:48 left, Aanya’s booking, room controls and a soft exit alarm" loading="lazy" data-back>
-              <img src="service-design-v2/g-team2-5.jpg" width="700" height="1517" alt="Team app, Alerts: overstay risk, a no-show to release to the waitlist, a failed entry tone, and low stock" loading="lazy">
-              <img src="service-design-v2/g-team2-6.jpg" width="700" height="1517" alt="Team app, Reset: 6:48 left of the 10 minute buffer and the checklist, with Kabir’s pre-order to place" loading="lazy">
+              <img src="service-design-v2/g-team2-5.jpg" width="700" height="1517" alt="Team app, Alerts: overstay risk, a no-show to release to the waitlist, a failed entry tone, and low stock" loading="lazy" data-tabs>
+              <img src="service-design-v2/g-team2-6.jpg" width="700" height="1517" alt="Team app, Reset: 6:48 left of the 10 minute buffer and the checklist, with Kabir’s pre-order to place" loading="lazy" data-tabs>
               <img src="service-design-v2/g-team2-7.jpg" width="700" height="1517" alt="Team app, Ready: Space C is ready, lock re-armed, Kabir next at 5:25 with deep focus, photo logged" loading="lazy">
               <img src="service-design-v2/g-team2-8.jpg" width="700" height="1517" alt="Team app, Hand over: 15 resets, 14 on time, what happened, restock list and a note for the morning shift" loading="lazy" data-back>
               <button class="g2-prev" type="button" aria-label="Back to the previous screen" hidden></button>
               <button class="g2-next" type="button" aria-label="Continue to the next screen"></button>
             </span>
+              <div class="g2-tabs" hidden>
+                <button type="button" data-to="1" aria-label="Today"></button>
+                <button type="button" data-to="2" aria-label="Spaces"></button>
+                <button type="button" data-to="5" aria-label="Reset"></button>
+                <button type="button" data-to="4" aria-label="Alerts"></button>
+              </div>
           </div>
         </div>
 
@@ -1978,7 +1985,7 @@ It’s a free service.</p>
           <div class="b2-head"><h3>Rolling it out</h3></div>
           <p class="b2-sub">Each phase proves one thing before the next one spends more.</p>
           <ol class="g2-phases">
-            <li><span class="mk"></span><i>Phase 1</i><b>One space, open all 7 days</b><p>The booking app, OTP entry, the 10-minute clean and slots length.</p><p>proves: the system runs without the team typing messages</p></li>
+            <li><span class="mk"></span><i>Phase 1</i><b>One space, open all 7 days</b><p>The booking app, entry-tone access, the 10-minute clean and slots length.</p><p>proves: the system runs without the team typing messages</p></li>
             <li><span class="mk"></span><i>Phase 2</i><b>Three spaces</b><p>The same set-up in three corners of campus, with a cleaning roster.</p><p>proves: the kit and the routines travel</p></li>
             <li><span class="mk"></span><i>Phase 3</i><b>A semester-long service</b><p>The Student Wellness Committee takes ownership; weekly dashboard reviews.</p><p>proves: it can last beyond the project team</p></li>
             <li><span class="mk"></span><i>Phase 4</i><b>Beyond one campus</b><p>A playbook and the kit, packaged for other campuses.</p><p>proves: offspace is a model, not a one-off</p></li>
@@ -2285,16 +2292,16 @@ It’s a free service.</p>
   const STAGES = [['Discover', 'anytime'], ['Book', 'about 2 min'], ['Arrive & enter', 'up to 10 min early'], ['Settle in', 'first few minutes'],
     ['Your moment', '30 / 45 / 90 min'], ['Pre-exit', 'last 5 min of the slot'], ['Exit', 'about 1 min'], ['After the visit', '10-min reset']];
   const BLUEPRINT = [
-    ['Physical evidence', '', '#fcf8f2', ['Posters with a booking QR and the hours, 9 am – 1 am, 7 days · @off.space.nid · a referral coupon from a friend', 'Booking app: date, time, 30 / 45 / 90 min, pre-ordered snacks and drinks, light, ambience and sound', 'Directions message · entry signage · occupied / free indicator · smart lock (OTP)', 'Self-care kit · the pre-ordered snack and water, already placed · layered seating · home-automation remote · music card', 'Sheer walls and floor mat · transparent canopy and net · ambient sound · scented diffuser · SOS button', 'Exit-time notification · a soft exit alarm', 'Gratitude message · feedback prompt · referral coupon', 'Rebooking nudge · rating receipt · referral coupon']],
-    ['Guest actions', '', '#eed5c8', ['Notices offspace and scans the QR or taps the link', 'Picks a time and a length, pre-orders a treat, sets the mood and pays', 'Follows directions and enters the OTP: one person only', 'Draws the curtain, picks up the kit, adjusts light and sound', 'Rests, reads, naps, or simply disconnects', 'Starts to wrap up, without rushing', 'Steps out, rates the visit, may pass on the coupon', 'Books again, or sends a friend']],
+    ['Physical evidence', '', '#fcf8f2', ['Posters with a booking QR and the hours, 9 am – 1 am, 7 days · @off.space.nid · a referral coupon from a friend', 'Booking app: date, time, 30 / 45 / 90 min, pre-ordered snacks and drinks, light, ambience and sound', 'Directions message · entry signage · occupied / free indicator · smart lock (entry tone)', 'Self-care kit · the pre-ordered snack and water, already placed · layered seating · home-automation remote · music card', 'Sheer walls and floor mat · transparent canopy and net · ambient sound · scented diffuser · SOS button', 'Exit-time notification · a soft exit alarm', 'Gratitude message · feedback prompt · referral coupon', 'Rebooking nudge · rating receipt · referral coupon']],
+    ['Guest actions', '', '#eed5c8', ['Notices offspace and scans the QR or taps the link', 'Picks a time and a length, pre-orders a treat, sets the mood and pays', 'Follows directions and plays the entry tone at the door: one person only', 'Draws the curtain, picks up the kit, adjusts light and sound', 'Rests, reads, naps, or simply disconnects', 'Starts to wrap up, without rushing', 'Steps out, rates the visit, may pass on the coupon', 'Books again, or sends a friend']],
     ['line', 'LINE OF INTERACTION'],
-    ['Frontstage', '', '#f6eee3', ['Posters on campus; posts and stories on Instagram', 'Live availability and price tiers; instant confirmation with the OTP; cancel or reschedule up to 1 hour before', 'The lock opens on the OTP; a closed threshold instead of an open entry', 'The space is already set to the chosen ambience', 'No interruptions; help is one tap away, with SOS in the app and in the space', 'A gentle reminder on the phone and in the space', '“How did it feel?” as a one-tap rating', 'A thank-you message and a rebook prompt; the reset happens out of sight']],
+    ['Frontstage', '', '#f6eee3', ['Posters on campus; posts and stories on Instagram', 'Live availability and price tiers; instant confirmation with the entry tone and a backup code; cancel or reschedule up to 1 hour before', 'The lock opens on the entry tone; a closed threshold instead of an open entry', 'The space is already set to the chosen ambience', 'No interruptions; help is one tap away, with SOS in the app and in the space', 'A gentle reminder on the phone and in the space', '“How did it feel?” as a one-tap rating', 'A thank-you message and a rebook prompt; the reset happens out of sight']],
     ['line', 'LINE OF VISIBILITY'],
-    ['Backstage', '', '#e9d8c4', ['Team designs and places posters, posts online, tracks referral codes', 'The slot is held; pre-order and preferences go to staff, who place the snack and set the space. No-shows free the slot after 10 min', 'The smart lock checks the OTP; the space flips to “in use”', 'No staff contact unless the guest flagged it', 'Silent monitoring only, through the lock and the team app; an SOS goes straight to ops and campus security', 'The next guest is queued; cleaning staff are alerted', 'At time-out the lights fade and the door opens from inside; the system shuts down 5 min later. The exit is logged; the space stays locked until cleaned', 'Cleaning staff reset the space in the 10-minute buffer; ratings are logged and reviewed weekly']],
+    ['Backstage', '', '#e9d8c4', ['Team designs and places posters, posts online, tracks referral codes', 'The slot is held; pre-order and preferences go to staff, who place the snack and set the space. No-shows free the slot after 10 min', 'The smart lock checks the entry tone; the space flips to “in use”', 'No staff contact unless the guest flagged it', 'Silent monitoring only, through the lock and the team app; an SOS goes straight to ops and campus security', 'The next guest is queued; cleaning staff are alerted', 'At time-out the lights fade and the door opens from inside; the system shuts down 5 min later. The exit is logged; the space stays locked until cleaned', 'Cleaning staff reset the space in the 10-minute buffer; ratings are logged and reviewed weekly']],
     ['line', 'LINE OF INTERNAL INTERACTION'],
-    ['Support systems', 'support', '#fff', ['Social media management · print vendor', 'Booking and payment system · notification management system', 'Smart lock (OTP) · security management system · campus security on call at night', 'Home-automation management system · snack vendor · self-care kit vendor', 'Team app space status · staff on call · campus security · counsellor referral', 'Notification management system · alarm in the home automation', 'Notification management system', 'Team app · cleaning roster · ratings dashboard']],
+    ['Support systems', 'support', '#fff', ['Social media management · print vendor', 'Booking and payment system · notification management system', 'Smart lock (entry tone) · security management system · campus security on call at night', 'Home-automation management system · snack vendor · self-care kit vendor', 'Team app space status · staff on call · campus security · counsellor referral', 'Notification management system · alarm in the home automation', 'Notification management system', 'Team app · cleaning roster · ratings dashboard']],
     ['Designed-in fix', 'fix', 'rgba(127, 140, 107, .12)', ['One QR on every piece; referrals bring friends in', 'Paid at booking, no manual checks; tiered pricing; do-not-disturb flag', 'Occupied signal; a closing threshold; single-person entry', 'Better seating; light choice; no Bluetooth friction', 'Sound baffling and masking audio; insect-safe canopy; an SOS path and a door that always opens from inside', 'A soft alarm instead of clock-watching', 'Overstays end gently: lights fade, the door opens from inside, and the next slot starts on time', 'Noise, privacy and comfort tracked as three separate signals']],
-    ['Fail points', 'fail', 'rgba(181, 82, 59, .06)', ['QR won’t scan → a short link is printed under every QR', 'Payment fails → the slot is held for 5 min while the guest retries', 'OTP fails or the phone dies → a backup code by SMS, or one call to ops. Late arrivals keep the same end time', 'Pre-order missing → flagged at entry and left at the door within 5 min, no knock', 'Guest feels unwell or unsafe → SOS reaches ops and campus security at once', 'Exit alarm missed → a second nudge on the phone at time-out', 'Guest overstays → lights fade, the door opens from inside, the next guest hears of any delay', 'Something left behind → logged by cleaning staff; the guest is messaged to collect it']],
+    ['Fail points', 'fail', 'rgba(181, 82, 59, .06)', ['QR won’t scan → a short link is printed under every QR', 'Payment fails → the slot is held for 5 min while the guest retries', 'Entry tone fails → use the backup code; phone dies → one call to ops. Late arrivals keep the same end time', 'Pre-order missing → flagged at entry and left at the door within 5 min, no knock', 'Guest feels unwell or unsafe → SOS reaches ops and campus security at once', 'Exit alarm missed → a second nudge on the phone at time-out', 'Guest overstays → lights fade, the door opens from inside, the next guest hears of any delay', 'Something left behind → logged by cleaning staff; the guest is messaged to collect it']],
   ];
   {
     document.querySelector('.bp-stages').insertAdjacentHTML('beforeend', STAGES.map(([name, when], i) =>
@@ -2338,22 +2345,25 @@ It’s a free service.</p>
   // A tap anywhere moves on, the ‹ goes back where the screen has one, and Handover loops to Start shift
   {
     const box = document.querySelector('.g2-team');
-    const shots = [...box.querySelectorAll('.g2-phone img')], prev = box.querySelector('.g2-prev');
+    const shots = [...box.querySelectorAll('.g2-phone img')], prev = box.querySelector('.g2-prev'), tabs = box.querySelector('.g2-tabs');
     let at = 0;
     const show = k => {
       at = k;
       shots.forEach((s, n) => s.classList.toggle('on', n === k));
       prev.hidden = !shots[k].hasAttribute('data-back');
+      tabs.hidden = !shots[k].hasAttribute('data-tabs');   // only screens with the tab bar
+      for (const t of tabs.children) +t.dataset.to === k ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current');
     };
     box.querySelector('.g2-next').addEventListener('click', () => show((at + 1) % shots.length));
     prev.addEventListener('click', () => show(at - 1));
+    for (const t of tabs.children) t.addEventListener('click', () => show(+t.dataset.to));
   }
   // γ's valuation: the two cost lists. [item, how it adds up, amount]
   const COSTS = [
     [['Enclosure: frame, transparent canopy, sheer walls', '₹18,000 × 3 spaces', '₹54,000'],
      ['Mattress, throw, cushions & bolsters', '₹9,000 × 3', '₹27,000'],
      ['Smart lamps, fan, home-automation hub, remote & speaker', '₹15,000 × 3', '₹45,000'],
-     ['OTP smart locks', '₹10,000 × 3', '₹30,000'],
+     ['Entry-tone smart locks', '₹10,000 × 3', '₹30,000'],
      ['Plants, net, diffuser, signage', '₹6,000 × 3', '₹18,000'],
      ['Booking app + notification setup', 'no-code build, WhatsApp API', '₹40,000'],
      ['Screening gate & launch branding', 'detector, posters, print', '₹16,000']],
