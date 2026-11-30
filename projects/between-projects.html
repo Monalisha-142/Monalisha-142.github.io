@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Between projects · S Monalisha</title>
+<meta name="description" content="Ringal bamboo craft and hand embroidery: the handwork between design projects, pegged out on two lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --u: calc(100vw / 1440); --k: min(calc(100vw / 1440), calc((100vh - 57.6px) / 780)); --gold: #ebcea0; --cream: #fff8e6; --grey: #959292; --paper: #f4ecdd; --bar: 57.6px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; color: #fff; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; overflow-x: hidden; opacity: 1; transition: opacity .45s ease; }
+  body.leaving { opacity: 0; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+  /* the bar, as on the other inner pages */
+  .bar { position: fixed; inset: 0 0 auto 0; height: var(--bar); z-index: 20; display: flex; align-items: center; gap: 19.8px; padding: 0 36px; background: rgba(0, 0, 0, .86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 1px 0 rgba(235, 206, 160, .18); }
+  .home { display: flex; align-items: center; gap: 12.6px; }
+  .mono { width: 36px; height: 20.7px; overflow: visible; }
+  .mono path { fill: none; stroke: var(--gold); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+  .home .sep { width: 1px; height: 16px; background: rgba(235, 206, 160, .45); }
+  .back { font: 500 11.5px/1 'Afacad', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--cream); transition: color .25s; }
+  .home:hover .back, .home:focus-visible .back { color: var(--gold); }
+
+  .intro { padding: calc(var(--bar) + 30 * var(--k)) calc(113 * var(--u)) 0; display: flex; align-items: baseline; gap: calc(60 * var(--u)); }
+  .intro .w { flex: 1; max-width: calc(640 * var(--u)); }
+  .kick { margin: 0; font: 500 calc(15 * var(--k))/1 'Afacad', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  h1 { margin: calc(12 * var(--u)) 0 0; font: 500 calc(55 * var(--u))/calc(58 * var(--u)) 'Afacad', sans-serif; letter-spacing: .04em; }
+  .line { margin: calc(16 * var(--u)) 0 0; font: 500 calc(19 * var(--u))/calc(27 * var(--u)) 'Afacad', sans-serif; letter-spacing: .04em; color: var(--cream); }
+  .hint { margin: 0 0 0 auto; font: italic 400 calc(13 * var(--k))/1.4 'DM Sans', sans-serif; color: var(--grey); text-align: right; max-width: calc(320 * var(--u)); }
+
+  /* a line: its name, the rope, the prints pegged on it, and what you're pointing at */
+  .ln { position: relative; height: calc(340 * var(--k)); margin-top: calc(22 * var(--k)); }
+  .ln + .ln { margin-top: calc(96 * var(--k)); }
+  .ln-head { position: absolute; left: calc(113 * var(--u)); top: 0; z-index: 3; display: flex; align-items: baseline; gap: calc(14 * var(--u)); }
+  .ln-head b { font: 400 calc(15 * var(--k))/1 'Jost', sans-serif; letter-spacing: .06em; color: var(--gold); }
+  .ln-head h2 { margin: 0; font: 500 calc(26 * var(--k))/1 'Afacad', sans-serif; letter-spacing: .04em; color: #fff; }
+  .ln-head span { font: 500 calc(12 * var(--u))/1 'Afacad', sans-serif; letter-spacing: .14em; color: var(--grey); }
+  .rope { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+  .rope path { fill: none; stroke: var(--gold); stroke-width: 1.4; }
+  .track { position: absolute; inset: 0; z-index: 2; }
+  .print { position: absolute; left: 0; top: 0; padding: calc(8 * var(--k)) calc(8 * var(--k)) calc(30 * var(--k)); background: var(--paper); border-radius: calc(2 * var(--k));
+    box-shadow: 0 calc(14 * var(--k)) calc(30 * var(--k)) rgba(0, 0, 0, .55); transform-origin: 50% 0; cursor: pointer; transition: box-shadow .35s; will-change: transform; outline: none; margin: 0; }
+  .print img { display: block; height: calc(200 * var(--k)); width: auto; pointer-events: none; }
+  .print i { position: absolute; left: calc(8 * var(--k)); right: calc(8 * var(--k)); bottom: calc(9 * var(--k)); text-align: center; font: italic 400 calc(13 * var(--k))/1 'DM Sans', sans-serif; color: #6b5f4d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .print .peg { position: absolute; left: 50%; top: calc(-14 * var(--k)); width: calc(9 * var(--k)); height: calc(30 * var(--k)); margin-left: calc(-4.5 * var(--k)); border-radius: calc(2 * var(--k)); background: linear-gradient(90deg, #b8935f, #d9bd8c 50%, #a78452); box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+  .print.lift { box-shadow: 0 calc(30 * var(--k)) calc(56 * var(--k)) rgba(0, 0, 0, .75); z-index: 5; }
+  .ln-cap { position: absolute; left: calc(113 * var(--u)); right: calc(113 * var(--u)); bottom: 0; z-index: 3; display: flex; align-items: baseline; gap: calc(16 * var(--u)); min-height: calc(26 * var(--u)); }
+  .ln-cap p { margin: 0; font: 500 calc(18 * var(--u))/1.3 'Afacad', sans-serif; letter-spacing: .03em; color: #fff; transition: opacity .25s; }
+  .ln-cap .n { font: 400 calc(14 * var(--u))/1 'Jost', sans-serif; color: var(--gold); letter-spacing: .06em; }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; margin: calc(90 * var(--u)) calc(113 * var(--u)) 0; padding: calc(34 * var(--u)) 0 calc(60 * var(--u)); border-top: 1px solid rgba(235, 206, 160, .2); }
+  .foot a { font: 500 calc(14 * var(--u))/1 'Afacad', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--cream); transition: color .25s; }
+  .foot a:hover, .foot a:focus-visible { color: var(--gold); }
+  .foot span { font: 400 calc(13 * var(--u))/1.4 'DM Sans', sans-serif; color: var(--grey); }
+
+  @media (max-width: 760px) {
+    :root { --bar: 54px; }
+    .bar { padding: 0 14px; }
+    .intro { display: block; padding: calc(var(--bar) + 40px) 20px 0; }
+    .intro .w { max-width: none; }
+    .kick { font-size: 11px; } h1 { font-size: 36px; line-height: 40px; margin-top: 10px; } .line { font-size: 16px; line-height: 23px; }
+    .hint { margin: 16px 0 0; text-align: left; font-size: 12px; max-width: none; }
+    .ln, .ln + .ln { height: auto; margin-top: 46px; }
+    .ln-head { position: static; padding: 0 20px; gap: 10px; } .ln-head b { font-size: 13px; } .ln-head h2 { font-size: 22px; } .ln-head span { font-size: 11px; }
+    .rope { display: none; }
+    .track { position: relative; inset: auto; display: flex; align-items: flex-start; gap: 18px; overflow-x: auto; padding: 44px 20px 30px; margin-top: 20px; border-top: 1.4px solid var(--gold); scrollbar-width: none; }
+    .track::-webkit-scrollbar { display: none; }
+    .print { position: relative; flex: none; padding: 7px 7px 22px; transform: rotate(var(--r, 0deg)) !important; }
+    .print.lift { transform: rotate(0deg) scale(1.06) !important; }
+    .print img { height: 200px; }
+    .print .peg { top: -58px; width: 8px; height: 26px; margin-left: -4px; border-radius: 2px; }
+    .print { padding: 7px 7px 28px; } .print i { left: 7px; right: 7px; bottom: 9px; font-size: 11.5px; }
+    .kick { font-size: 12px; }
+    .ln-cap { position: static; padding: 0 20px; gap: 10px; } .ln-cap p { font-size: 15px; } .ln-cap .n { font-size: 12px; }
+    .foot { margin: 60px 20px 0; padding: 26px 0 40px; flex-direction: column; align-items: flex-start; gap: 12px; } .foot a { font-size: 13px; } .foot span { font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <a class="home" href="../index.html#between-projects" aria-label="Back to Between projects"><svg class="mono" aria-hidden="true"><path d="M568.1,489.7L569.6,492.0L571.6,495.0L574.3,498.4L575.8,500.2L577.3,502.0L579.1,503.5L580.8,505.0L582.6,506.4L585.9,509.0L589.3,511.1L592.8,513.2L596.2,515.1L599.8,516.8L603.6,518.3L607.5,519.6L611.2,520.6L615.1,521.5L619.1,522.2L623.2,522.7L627.5,523.2L631.7,523.2L635.8,523.3L639.8,522.9L644.0,522.5L648.2,521.8L652.4,521.0L656.5,519.8L660.5,518.4L664.4,517.0L668.1,515.3L671.9,513.3L675.6,511.2L679.1,508.7L682.4,506.1L685.3,503.3L688.1,500.5L690.8,497.4L693.2,493.8L695.5,490.1L697.3,486.1L698.7,482.2L699.9,478.4L700.4,474.6L700.6,470.5L700.3,466.3L699.6,462.3L698.3,458.5L696.5,455.0L694.5,451.8L691.9,448.8L689.0,445.8L685.5,443.1L681.7,440.9L679.8,439.8L676.1,438.0L672.4,436.6L668.5,435.3L664.5,434.2L660.5,433.2L656.4,432.4L652.3,431.4L648.3,430.7L644.3,429.8L640.4,428.9L636.4,428.0L632.4,427.0L628.5,426.0L624.7,424.8L620.8,423.3L616.9,421.6L614.9,420.6L610.9,418.5L607.8,416.4L605.2,414.3L602.6,412.1L600.2,409.6L598.1,406.8L596.4,404.1L594.7,400.4L593.4,396.6L592.7,392.7L592.6,389.0L592.9,385.2L593.8,381.3L595.1,377.4L596.9,373.7L599.0,370.2L601.3,367.2L603.6,364.7L606.2,362.1L609.2,359.5L612.5,357.2L615.9,354.9L619.6,353.0L623.2,351.3L626.8,349.8L630.6,348.4L634.6,347.4L638.6,346.4L642.7,345.7L646.8,345.2L650.9,345.1L654.9,345.1L659.1,345.2L663.2,345.8L667.4,346.4L671.4,347.3L675.4,348.5L679.2,350.0L683.1,351.2L686.7,353.1L690.2,355.0L693.8,357.1L697.2,359.4L700.4,362.0L703.5,364.5L706.5,367.3L709.3,370.0L711.9,373.0L714.5,376.2L716.9,379.4L719.3,382.7L721.5,386.1L723.7,389.6L725.9,393.4L727.7,396.5L729.6,400.0L731.4,403.7L733.4,407.2L735.2,410.8L737.1,414.2L739.0,417.8L740.8,421.5L742.8,425.1L744.3,428.3L746.2,431.9L748.2,435.6L750.1,439.2L752.0,442.8L752.4,444.8L754.7,448.3L756.6,451.9L758.4,455.3L760.2,458.5L762.1,462.1L764.2,465.9L766.2,469.6L768.2,473.3L769.9,477.0L771.4,480.5L773.0,484.1L774.3,488.0L775.1,491.9L775.7,495.9L775.9,499.6L775.4,503.4L774.4,507.3L772.8,511.1L770.8,514.7L768.3,517.6L765.3,520.1L761.7,522.1L757.7,523.8L753.6,524.5L749.7,524.7L745.9,524.4L742.0,523.5L738.4,521.7L735.2,519.7L732.5,517.7L730.2,515.0L727.9,512.0L726.0,508.6L724.6,504.8L723.5,501.2L723.0,497.3L722.9,493.3L723.1,489.1L723.9,485.0L725.2,481.3L726.5,477.8L728.1,474.4L729.9,471.0L732.0,467.5L733.2,465.6L735.6,462.2L737.7,459.2L739.9,456.1L742.3,453.2L744.9,450.0L747.3,446.8L749.8,443.5L752.2,440.4L754.4,437.6L756.5,435.3L759.0,432.3L761.4,429.1L764.0,426.0L766.6,422.8L769.3,419.5L772.0,416.1L774.6,412.8L777.1,409.7L779.6,406.5L782.0,403.4L784.6,400.1L787.2,396.9L789.9,393.7L792.4,390.4L794.9,387.2L797.5,384.0L799.9,380.9L802.4,377.7L804.0,375.7L805.4,373.8L806.8,372.0L808.2,370.2L809.6,368.4L811.0,366.7L813.6,363.4L816.2,360.2L818.7,357.5L821.0,355.0L822.6,353.3L824.6,351.5L826.4,349.9L829.4,347.6L832.0,346.1L835.1,344.8L838.6,344.4L841.8,345.1L844.2,346.8L846.2,349.5L847.8,353.6L848.4,356.7L849.0,359.8L849.1,363.4L849.3,367.5L849.3,375.0L849.3,400.9L849.3,450.3L849.3,500.0L849.3,530.6L849.2,541.7L849.1,542.8"/></svg><span class="sep"></span><span class="back">← Between projects</span></a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="kick">Side quests</p>
+      <p class="hint" id="hint">Point at a print to stop its line and look closer</p>
+    </section>
+
+    <section class="ln" id="ringal" data-speed="26" data-base="44" aria-label="Ringal bamboo craft">
+      <div class="ln-head"><b>01</b><h2>Ringal bamboo handicraft</h2></div>
+      <svg class="rope" aria-hidden="true"><path/></svg>
+      <div class="track"></div>
+    </section>
+
+    <section class="ln" id="embroidery" data-speed="21" data-base="44" aria-label="Hand embroidery">
+      <div class="ln-head"><b>02</b><h2>Hand embroidery exploration</h2></div>
+      <svg class="rope" aria-hidden="true"><path/></svg>
+      <div class="track"></div>
+    </section>
+
+    <div class="foot"><a href="../index.html#between-projects" class="back-link">← Back to the portfolio</a><span>More crafts, such as paper quilling, to come.</span></div>
+  </main>
+
+<script>
+(() => {
+  const P = '../assets/side-quests/';
+  const LINES = {
+    ringal: [
+      { src: 'ringal-new.jpg', w: 444, h: 558, cap: 'Lidded basket' },
+      { src: 'ringal-hat.jpg', w: 492, h: 552, cap: 'Ceiling light' },
+      { src: 'side-quest-7.jpg', w: 480, h: 552, cap: 'Diner set' },
+      { src: 'side-quest-2.jpg', w: 480, h: 552, cap: 'Napkin holder' },
+      { src: 'side-quest-6.jpg', w: 480, h: 552, cap: 'Fruit basket' }],
+    embroidery: [
+      { src: 'emb-batik.jpg', w: 646, h: 552, cap: 'Batik embroidery' },
+      { src: 'side-quest-5.jpg', w: 480, h: 552, cap: 'LED hand embroidery' },
+      { src: 'emb-embroidery.jpg', w: 480, h: 552, cap: 'Embroidery' },
+      { src: 'emb-applique.jpg', w: 544, h: 552, cap: 'Appliqué' },
+      { src: 'emb-reverse-applique.jpg', w: 612, h: 552, cap: 'Reverse appliqué' }]
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = () => innerWidth <= 760;
+  const fine = matchMedia('(hover: hover)').matches;
+  if (!fine) document.getElementById('hint').textContent = 'Swipe along a line; tap a print to look closer';
+  const tilt = [-3, 2.5, -1.5, 3, -2.5, 1.5, -2, 2];
+  const ZOOM = 1.19;    // 10% more than the review's 1.08
+
+  // the monogram, fitted to its box
+  { const sk = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sk.style.cssText = 'position:absolute;left:-9999px;width:10px;height:10px';
+    sk.innerHTML = `<path d="${document.querySelector('.mono path').getAttribute('d')}"/>`; document.body.appendChild(sk);
+    const b = sk.firstChild.getBBox(), p = 2.5; sk.remove(); document.querySelector('.mono').setAttribute('viewBox', `${b.x - p} ${b.y - p} ${b.width + 2 * p} ${b.height + 2 * p}`); }
+
+  // leaving for the portfolio fades out, as the main page does
+  document.querySelectorAll('a[href^="../Portfolio"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.body.classList.add('leaving'); setTimeout(() => location.href = a.href, reduce ? 0 : 420); }));
+  addEventListener('pageshow', () => document.body.classList.remove('leaving'));
+
+  const lines = [...document.querySelectorAll('.ln')].map(sec => {
+    const items = LINES[sec.id], track = sec.querySelector('.track'), path = sec.querySelector('.rope path'), svg = sec.querySelector('.rope');
+    const copies = phone() ? 1 : 3;     // enough runs that the line never runs out as it moves
+    track.innerHTML = Array.from({ length: copies }, () => items.map((it, i) => `<figure class="print" tabindex="0" data-i="${i}" style="--r:${tilt[i]}deg"><span class="peg"></span><img src="${P + it.src}" alt="${it.cap}" width="${it.w}" height="${it.h}" draggable="false"><i>${it.cap}</i></figure>`).join('')).join('');
+    const prints = [...track.children];
+    const L = { sec, items, prints, path, svg, off: 0, hold: null, speed: +sec.dataset.speed, base: +sec.dataset.base, phase: Math.random() * 6 };
+    const rest = () => {}, show = () => {};     // the name is written on each print
+    prints.forEach(p => {
+      p.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; L.hold = p; p.classList.add('lift'); show(p); });
+      p.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; if (L.hold === p) L.hold = null; p.classList.remove('lift'); rest(); });
+      p.addEventListener('click', () => { const on = L.hold !== p; prints.forEach(q => q.classList.remove('lift')); L.hold = on ? p : null; if (on) { p.classList.add('lift'); show(p); } else rest(); });
+      p.addEventListener('focus', () => { L.hold = p; p.classList.add('lift'); show(p); });
+      p.addEventListener('blur', () => { if (L.hold === p) L.hold = null; p.classList.remove('lift'); rest(); });
+    });
+    return L;
+  });
+
+  // the rope sags across the page, a little beyond both edges
+  let u = 1, W = 0;
+  const ropeY = (L, x) => (L.base + 18) * u + 40 * u * (1 - Math.pow((x - W / 2) / (W / 2 + 60 * u), 2));
+  function layout() {
+    u = Math.min(innerWidth / 1440, (innerHeight - 57.6) / 780); W = document.documentElement.clientWidth;
+    lines.forEach(L => { const h = L.sec.clientHeight; L.svg.setAttribute('viewBox', `0 0 ${W} ${h}`); let d = `M -40 ${ropeY(L, -40)}`; for (let x = 0; x <= W + 40; x += 20) d += ` L ${x} ${ropeY(L, x).toFixed(1)}`; L.path.setAttribute('d', d);
+      // where each print sits along the run: its width plus a gap
+      let acc = 0; L.slots = L.prints.map(p => { const w = p.offsetWidth || 200 * u; /* its own width, not the tilted outline */ const s = acc; acc += w + 56 * u; return { s, w }; }); L.run = acc; });
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!phone()) lines.forEach(L => {
+      if (!L.slots) return;
+      if (!L.hold && !reduce) L.off -= L.speed * u * dt;            // right to left
+      L.prints.forEach((p, i) => {
+        // every print starts one fixed step after the last one ends, so the gaps are all equal
+        const sl = L.slots[i], x = (((sl.s + L.off) % L.run) + L.run) % L.run - 400 * u;
+        const cx = x + sl.w / 2, y = ropeY(L, cx), slope = ropeY(L, cx + 1) - y;
+        const sway = reduce ? 0 : Math.sin(now / 1100 + i * 1.7 + L.phase) * .9;     // a very slight swing
+        const lifted = L.hold === p;
+        const rot = lifted ? 0 : tilt[i % L.items.length] * .5 + sway + Math.atan(slope) * 57;
+        p.style.transform = `translate(${x.toFixed(1)}px, ${(y - 2 * u - (lifted ? 10 * u : 0)).toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${lifted ? ZOOM : 1})`;
+      });
+    });
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize', layout);
+  addEventListener('load', layout);
+  document.fonts && document.fonts.ready.then(layout);
+  layout(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

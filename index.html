@@ -196,22 +196,29 @@
   }
   .proj-word.sel { left: calc(362 * var(--u)); }
   .proj-word.prj { left: calc(875 * var(--u)); }
-  /* the frame in the middle: one project after another every 0.8 s, each
-     sliding in from the left and pushing the one before it out to the right */
+  /* the frame in the middle: a photo print (cream paper, the craft written along its
+     foot); one craft photo after another every 0.8 s, each sliding in from the right
+     and pushing the one before it out to the left */
   .proj-frame {
-    position: absolute; left: calc(599 * var(--u)); top: calc(221 * var(--u));
-    width: calc(240 * var(--u)); height: calc(276 * var(--u)); overflow: hidden; background: #d9d9d9;
+    position: absolute; left: calc(592 * var(--u)); top: calc(214 * var(--u));
+    width: calc(254 * var(--u)); height: calc(313 * var(--u)); background: #f4ecdd; border-radius: calc(3 * var(--u));
+    box-shadow: 0 calc(18 * var(--u)) calc(40 * var(--u)) rgba(0, 0, 0, .55);
+    pointer-events: auto; cursor: pointer; outline: none;
   }
+  .proj-clip { position: absolute; left: calc(5 * var(--u)); top: calc(5 * var(--u)); width: calc(244 * var(--u)); height: calc(286 * var(--u)); overflow: hidden; background: #d9d9d9; }
+  /* only while pointing at the print: where it leads */
+  .proj-open { position: absolute; left: 0; right: 0; bottom: calc(7 * var(--u)); margin: 0; text-align: center; font: 500 calc(11 * var(--u))/1 'Afacad', system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8a6a3a; opacity: 0; transition: opacity .3s; }
+  .proj-frame:hover .proj-open, .proj-frame:focus-visible .proj-open { opacity: 1; }
   .proj-frame .slide { position: absolute; inset: 0; visibility: hidden; background: var(--tone); }
   .proj-frame .slide.on, .proj-frame .slide.prev { visibility: visible; }
   .proj-frame .slide.on { z-index: 1; }
   .proj-frame .slide.wipe { animation: slide-in .5s cubic-bezier(.65, 0, .35, 1) both; }
   .proj-frame .slide.prev.going { animation: slide-out .5s cubic-bezier(.65, 0, .35, 1) both; }
-  @keyframes slide-in { from { transform: translateX(-100%); } to { transform: none; } }
-  @keyframes slide-out { from { transform: none; } to { transform: translateX(100%); } }
+  @keyframes slide-in { from { transform: translateX(100%); } to { transform: none; } }
+  @keyframes slide-out { from { transform: none; } to { transform: translateX(-100%); } }
   /* each project's picture, cropped as in its Figma frame (source line included) */
   .proj-frame .slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .proj-frame .slide.round img { border-radius: calc(100% * 10 / 240) / calc(100% * 10 / 276); }   /* "embroidery 1" has 10 px corners in Figma */
+  .proj-frame .slide.round img { border-radius: calc(100% * 10 / 244) / calc(100% * 10 / 286); }   /* "embroidery 1" has 10 px corners in Figma */
   .proj-note {
     position: absolute; left: calc(352 * var(--u)); top: calc(546 * var(--u)); width: calc(722 * var(--u)); margin: 0;
     font: 500 calc(19 * var(--u))/calc(27 * var(--u)) 'Afacad', system-ui, sans-serif; letter-spacing: .04em;
@@ -545,9 +552,11 @@
     /* Featured Projects: "Featured" above the frame and "Projects" below it, sliding in from the sides */
     .proj-word { left: 0; right: 0; text-align: center; font-size: 34px; line-height: 40px; }
     .proj-word.sel { left: 0; top: 122px; }
-    .proj-word.prj { left: 0; top: calc(186px + 57.04vw); }
-    .proj-frame { left: 25.2vw; top: 174px; width: 49.6vw; height: 57.04vw; }   /* 20% smaller than before */
-    .proj-note { left: 24px; top: calc(246px + 57.04vw); width: calc(100% - 48px); font-size: 15px; line-height: 23px; text-align: center; }
+    .proj-word.prj { left: 0; top: calc(196px + 65.6vw); }
+    .proj-frame { left: 23.73vw; top: calc(174px - 1.47vw); width: 52.54vw; height: 64.97vw; border-radius: 2px; }   /* the print: 20% smaller photo than before, with its paper border */
+    .proj-clip { left: 1.03vw; top: 1.03vw; width: 50.47vw; height: 59.16vw; }
+    .proj-open { bottom: 1.6vw; font-size: 9px; opacity: 1; }
+    .proj-note { left: 24px; top: calc(256px + 65.6vw); width: calc(100% - 48px); font-size: 15px; line-height: 23px; text-align: center; }
     .works-frame { left: 16px; top: 140px; width: calc(100% - 16px); height: 290px; }
     .work { left: calc(var(--i) * 256px); width: 240px; }
     .work-box { top: 0; height: 212px; }
@@ -727,13 +736,15 @@
     <section class="projects" id="projects" aria-label="Between projects: crafts made by hand">
       <h2 class="proj-word sel">Between</h2>
       <h2 class="proj-word prj">Projects</h2>
-      <div class="proj-frame" aria-hidden="true">
-        <div class="slide on" style="--tone:#7a4a3a"><img src="assets/side-quests/side-quest-1.jpg" alt="" width="240" height="276"></div>
-        <div class="slide" style="--tone:#a99a86"><img src="assets/side-quests/side-quest-2.jpg" alt="" width="240" height="276"></div>
-        <div class="slide" style="--tone:#b08a5a"><img src="assets/side-quests/side-quest-3.jpg" alt="" width="240" height="276"></div>
-        <div class="slide round" style="--tone:#000"><img src="assets/side-quests/side-quest-4.jpg" alt="" width="240" height="276"></div>
-        <div class="slide" style="--tone:#262626"><img src="assets/side-quests/side-quest-5.jpg?v=3" alt="" width="240" height="276"></div>
-      </div>
+      <a class="proj-frame" href="projects/between-projects.html" aria-label="Open Between projects: Ringal bamboo craft and hand embroidery">
+        <div class="proj-clip">
+          <div class="slide on" style="--tone:#d8cfc2"><img src="assets/side-quests/side-quest-6.jpg" alt="" width="240" height="276"></div>
+          <div class="slide" style="--tone:#7a4a3a"><img src="assets/side-quests/side-quest-1.jpg" alt="" width="240" height="276"></div>
+          <div class="slide" style="--tone:#b08a5a"><img src="assets/side-quests/side-quest-3.jpg" alt="" width="240" height="276"></div>
+          <div class="slide" style="--tone:#262626"><img src="assets/side-quests/side-quest-5.jpg?v=3" alt="" width="240" height="276"></div>
+        </div>
+        <p class="proj-open">See all crafts →</p>
+      </a>
       <p class="proj-note">My way into art and design began with my hands. When I’m not mapping systems, my hands are at work: embroidery, handicrafts and a lot more. Small, patient decisions that add up to a whole, just like my design work.</p>
     </section>
 
@@ -1678,7 +1689,7 @@
   const SLIDES_AFTER_MS = 300, PROJECT_MS = 800;
   const slides = [...projects.querySelectorAll('.slide')];
   let projLandedAt = 0, slideOn = 0;
-  function showSlide(on, cut) {            // the new one slides in from the left, pushing the old one out to the right
+  function showSlide(on, cut) {            // the new one slides in from the right, pushing the old one out to the left
     slides.forEach(s => s.classList.remove('prev', 'going', 'wipe'));
     slides[slideOn].classList.remove('on');
     if (!cut) slides[slideOn].classList.add('prev', 'going');
@@ -1788,6 +1799,14 @@
     document.body.classList.add('leaving');
     setTimeout(() => { location.href = a.href; }, 450);
   }));
+  // the craft print on Between Projects opens the crafts page the same way; back lands on Between Projects
+  const craftLink = projects.querySelector('.proj-frame');
+  craftLink.addEventListener('click', e => {
+    e.preventDefault();
+    history.replaceState(null, '', '#between-projects');
+    document.body.classList.add('leaving');
+    setTimeout(() => { location.href = craftLink.href; }, 450);
+  });
   addEventListener('pageshow', () => document.body.classList.remove('leaving'));
 
   // once the landing page has slid in
@@ -1845,7 +1864,7 @@
 
   // back from a project page (#all-projects), or home from one (#home): no
   // intro, straight to that view
-  const startAt = { '#home': 0, '#all-projects': WORKS }[location.hash];
+  const startAt = { '#home': 0, '#all-projects': WORKS, '#between-projects': BETWEEN }[location.hash];
   if (startAt !== undefined) {
     document.body.classList.add('no-slide');
     finish();
