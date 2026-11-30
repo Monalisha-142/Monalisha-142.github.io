@@ -763,7 +763,7 @@
   .g2-phone button { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .g2-phone button:focus-visible { outline: 2px solid var(--rust); outline-offset: -2px; border-radius: 10px; }
   .g2-next { inset: 0; }
-  .g2-prev { left: 0; top: 6%; width: 22%; height: 9%; }
+  .g2-prev { left: 0; top: 6%; width: 22%; height: 9%; z-index: 1; }   /* above the tap-anywhere layer */
   .g2-prev[hidden] { display: none; }
   .g2-tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 10.4%; display: flex; }
   .g2-tabs button { position: static; flex: 1; }
@@ -1866,25 +1866,33 @@ It’s a free service.</p>
         <div class="g-block g2-app g2-book">
           <div>
             <div class="b2-head"><h3>The booking app</h3><span class="aside">The screen is clickable</span></div>
-            <p class="b2-sub">A guest books a time and duration of slot through app, pre orders for food, beverages and sets the light, ambiance and sound before arriving. The confirmation carries the OTP that opens the lock.</p>
+            <p class="b2-sub">A guest finds the nearest of the three spaces, books the next slot and its length, sets the mood and pre orders drinks and snacks before arriving. At the door, an entry tone from the phone opens the lock, and the session runs on a timer.</p>
             <ol class="g2-steps">
               <li><button type="button" aria-current="step"><i>01</i><b>Welcome</b><span>the brand, one tap to book</span></button></li>
               <li><button type="button"><i>02</i><b>Log in</b><span>email, mobile or a social account</span></button></li>
-              <li><button type="button"><i>03</i><b>Date &amp; time</b><span>pick a day, a slot length and a start time</span></button></li>
-              <li><button type="button"><i>04</i><b>Beverages &amp; snacks</b><span>pre order snacks and drinks, or a self care kit</span></button></li>
-              <li><button type="button"><i>05</i><b>Customise your space</b><span>lighting, ambience, soundscape, volume</span></button></li>
-              <li><button type="button"><i>06</i><b>Booked</b><span>the summary and the entry code</span></button></li>
+              <li><button type="button"><i>03</i><b>Locate</b><span>share location to find the quiet nearest to you</span></button></li>
+              <li><button type="button"><i>04</i><b>Nearest</b><span>the closest free space and its walk time</span></button></li>
+              <li><button type="button"><i>05</i><b>Next slot</b><span>the next start time, for 30, 45 or 60 minutes</span></button></li>
+              <li><button type="button"><i>06</i><b>Mood</b><span>pick a starting mood for the room</span></button></li>
+              <li><button type="button"><i>07</i><b>Sip and snack</b><span>pre order drinks and snacks, ready inside</span></button></li>
+              <li><button type="button"><i>08</i><b>Booked</b><span>the summary and the booking code</span></button></li>
+              <li><button type="button"><i>09</i><b>Entry tone</b><span>the phone plays a tone that opens the door</span></button></li>
+              <li><button type="button"><i>10</i><b>In session</b><span>the timer, with light, sound, ambience and aroma</span></button></li>
             </ol>
-            <p class="g2-hint">Tap “Continue” on the phone to move through the screens →</p>
+            <p class="g2-hint">Tap the phone, or pick a step, to move through the screens →</p>
           </div>
           <div class="g2-phone">
             <span>
-              <img class="on" src="service-design-v2/g-book-1.jpg" width="745" height="1579" alt="Booking app splash: offspace, small spaces, big change, a Book a moment button">
-              <img src="service-design-v2/g-book-2.jpg" width="745" height="1579" alt="Log in screen: email or mobile number, password, or continue with a social account" loading="lazy">
-              <img src="service-design-v2/g-book-3.jpg" width="745" height="1579" alt="Set date and time: a week strip, slot lengths of 30, 45 or 90 minutes with prices, and the available start times" loading="lazy">
-              <img src="service-design-v2/g-book-4.jpg" width="745" height="1579" alt="Beverages and snacks: green tea, coffee, herbal tea, nuts and a granola bar, with two items added" loading="lazy">
-              <img src="service-design-v2/g-book-5.jpg" width="745" height="1579" alt="Customise your space: lighting, ambience, soundscape and volume" loading="lazy">
-              <img src="service-design-v2/g-book-6.jpg" width="745" height="1579" alt="Your moment is booked: the four-digit entry code and the booking summary, ₹185 in total" loading="lazy">
+              <img class="on" src="service-design-v2/g-book2-1.jpg" width="700" height="1517" alt="Welcome: offspace, small spaces, big change, three quiet spaces on campus, and a Book a moment button">
+              <img src="service-design-v2/g-book2-2.jpg" width="700" height="1517" alt="Log in: email or mobile number and password, or continue with Google, Apple or a phone code" loading="lazy" data-back>
+              <img src="service-design-v2/g-book2-3.jpg" width="700" height="1517" alt="Locate: finding the quiet nearest to you, with Space A and Space B on a radar map and a request to use location" loading="lazy">
+              <img src="service-design-v2/g-book2-4.jpg" width="700" height="1517" alt="Nearest: Library courtyard, Space C, a 2 minute walk; the next slot at 4:30 pm; the studio terrace and the tunnel nearby" loading="lazy">
+              <img src="service-design-v2/g-book2-5.jpg" width="700" height="1517" alt="Next slot: 4:30 pm in Space C, for 30, 45 or 60 minutes at ₹100, ₹150 or ₹200" loading="lazy" data-back>
+              <img src="service-design-v2/g-book2-6.jpg" width="700" height="1517" alt="Set the mood: dawn calm, deep focus, rainy nap or forest reset, with rainy nap picked" loading="lazy" data-back>
+              <img src="service-design-v2/g-book2-7.jpg" width="700" height="1517" alt="Sip and snack: masala chai, filter coffee, roasted makhana and samosa, ready inside before you arrive" loading="lazy" data-back>
+              <img src="service-design-v2/g-book2-8.jpg" width="700" height="1517" alt="You’re booked: today 4:30 to 5:15 pm in Space C, Library courtyard, rainy nap, booking OS-C-0430, paid ₹215" loading="lazy">
+              <img src="service-design-v2/g-book2-9.jpg" width="700" height="1517" alt="Play your entry tone: hold the phone near the door and it unlocks; a backup code if it doesn’t" loading="lazy">
+              <img src="service-design-v2/g-book2-10.jpg" width="700" height="1517" alt="In session: 37:42 left of 45 minutes, with light, sound, ambience and aroma controls" loading="lazy">
               <button class="g2-prev" type="button" aria-label="Back to the previous screen" hidden></button>
               <button class="g2-next" type="button" aria-label="Continue to the next screen"></button>
             </span>
@@ -1894,7 +1902,7 @@ It’s a free service.</p>
         <div class="g-block g2-app g2-team">
           <div>
             <div class="b2-head"><h3>The team’s side</h3><span class="aside">backstage, in one app</span></div>
-            <p class="b2-sub" style="max-width: 762px">The cleaning staff and the ops team see today’s bookings, each space’s live status (in use, cleaning, ready) and the reset checklist with its 10 minute timer. The lock, lights and alarms report in here.</p>
+            <p class="b2-sub" style="max-width: 762px">One app runs the shift: today’s bookings, each space’s live status, alerts, the 10 minute reset with the next guest’s pre-order, and the handover. The lock, lights and alarms report in here.</p>
             <div class="g2-kpis" role="table" aria-label="What γ is measured on">
               <h4>What <span class="gk">γ</span> is measured on</h4>
               <div class="tr th" role="row"><span role="columnheader">Metric</span><span role="columnheader"><span class="gk">β</span>2 baseline</span><span role="columnheader"><span class="gk">γ</span> target</span></div>
@@ -1905,18 +1913,20 @@ It’s a free service.</p>
               <div class="tr" role="row"><span role="cell">Share of capacity booked</span><span role="cell">—</span><span role="cell">more than half</span></div>
               <div class="tr" role="row"><span role="cell">After-visit rating</span><span role="cell">—</span><span role="cell">4 out of 5 or more</span></div>
             </div>
-            <p class="g2-hint">Tap Today, Spaces and Cleaning on the phone → (sample data)</p>
+            <p class="g2-hint">Tap anywhere on the phone to move through a shift → (sample data)</p>
           </div>
           <div class="g2-phone">
             <span>
-              <img class="on" src="service-design-v2/g-team-1.jpg" width="745" height="1579" alt="Team app, Today: the day’s bookings across the three spaces" loading="lazy">
-              <img src="service-design-v2/g-team-2.jpg" width="745" height="1579" alt="Team app, Spaces: Space A cleaning, 6 of 10 minutes; Space B in use, 28 minutes left; Space C ready for the next guest" loading="lazy">
-              <img src="service-design-v2/g-team-3.jpg" width="745" height="1579" alt="Team app, Cleaning: the reset checklist with its 10 minute timer" loading="lazy">
-              <span class="g2-tabs">
-                <button type="button" aria-pressed="true" aria-label="Today"></button>
-                <button type="button" aria-pressed="false" aria-label="Spaces"></button>
-                <button type="button" aria-pressed="false" aria-label="Cleaning"></button>
-              </span>
+              <img class="on" src="service-design-v2/g-team2-1.jpg" width="700" height="1517" alt="Team app, Start shift: good evening Ravi, shift 2 from 5 pm to 1 am, all 3 spaces, 2 handover notes" loading="lazy">
+              <img src="service-design-v2/g-team2-2.jpg" width="700" height="1517" alt="Team app, Today: 38 booked, 84% of capacity, 4.6 rating; reset Space C before Kabir at 5:25; the guests coming up" loading="lazy">
+              <img src="service-design-v2/g-team2-3.jpg" width="700" height="1517" alt="Team app, Spaces: Space A ready, Space B in use, Space C ending, and the reset queue" loading="lazy">
+              <img src="service-design-v2/g-team2-4.jpg" width="700" height="1517" alt="Team app, Space live: Space C locked from inside, 2:48 left, Aanya’s booking, room controls and a soft exit alarm" loading="lazy" data-back>
+              <img src="service-design-v2/g-team2-5.jpg" width="700" height="1517" alt="Team app, Alerts: overstay risk, a no-show to release to the waitlist, a failed entry tone, and low stock" loading="lazy">
+              <img src="service-design-v2/g-team2-6.jpg" width="700" height="1517" alt="Team app, Reset: 6:48 left of the 10 minute buffer and the checklist, with Kabir’s pre-order to place" loading="lazy">
+              <img src="service-design-v2/g-team2-7.jpg" width="700" height="1517" alt="Team app, Ready: Space C is ready, lock re-armed, Kabir next at 5:25 with deep focus, photo logged" loading="lazy">
+              <img src="service-design-v2/g-team2-8.jpg" width="700" height="1517" alt="Team app, Hand over: 15 resets, 14 on time, what happened, restock list and a note for the morning shift" loading="lazy" data-back>
+              <button class="g2-prev" type="button" aria-label="Back to the previous screen" hidden></button>
+              <button class="g2-next" type="button" aria-label="Continue to the next screen"></button>
             </span>
           </div>
         </div>
@@ -2308,8 +2318,8 @@ It’s a free service.</p>
     document.querySelector('.ticks').innerHTML = [['9 am', 3], ['11 am', 15], ['1 pm', 27], ['3 pm', 39], ['5 pm', 51], ['7 pm', 63], ['9 pm', 75], ['11 pm', 87], ['1 am', 98.75]]
       .map(([t, x]) => `<span style="--x:${x}%">${t}</span>`).join('');
   }
-  // γ's booking app: six steps, each with its own phone screen (Figma's γ booking app component).
-  // Continue (a tap anywhere on the screen) moves on, the ‹ at the top goes back, and the last screen starts again
+  // γ's booking app: ten steps, each with its own phone screen (Figma's γ booking app v2).
+  // A tap anywhere on the screen moves on, the ‹ at the top goes back, and the last screen starts again
   {
     const box = document.querySelector('.g2-book');
     const steps = [...box.querySelectorAll('.g2-steps button')], shots = [...box.querySelectorAll('.g2-phone img')], prev = box.querySelector('.g2-prev');
@@ -2318,20 +2328,25 @@ It’s a free service.</p>
       at = k;
       steps.forEach((s, n) => n === k ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'));
       shots.forEach((s, n) => s.classList.toggle('on', n === k));
-      prev.hidden = k === 0 || k === shots.length - 1;   // the splash and the booked screen have no back arrow
+      prev.hidden = !shots[k].hasAttribute('data-back');   // only screens with a ‹ on them can go back
     };
     steps.forEach((s, n) => s.addEventListener('click', () => show(n)));
     box.querySelector('.g2-next').addEventListener('click', () => show((at + 1) % shots.length));
     prev.addEventListener('click', () => show(at - 1));
   }
-  // γ's team app: the Today, Spaces and Cleaning tabs along the bottom of the phone
+  // γ's team app: eight screens through a shift (Figma's γ team app v3).
+  // A tap anywhere moves on, the ‹ goes back where the screen has one, and Handover loops to Start shift
   {
     const box = document.querySelector('.g2-team');
-    const tabs = [...box.querySelectorAll('.g2-tabs button')], shots = [...box.querySelectorAll('.g2-phone img')];
-    tabs.forEach((t, k) => t.addEventListener('click', () => {
-      tabs.forEach((u, n) => u.setAttribute('aria-pressed', n === k));
+    const shots = [...box.querySelectorAll('.g2-phone img')], prev = box.querySelector('.g2-prev');
+    let at = 0;
+    const show = k => {
+      at = k;
       shots.forEach((s, n) => s.classList.toggle('on', n === k));
-    }));
+      prev.hidden = !shots[k].hasAttribute('data-back');
+    };
+    box.querySelector('.g2-next').addEventListener('click', () => show((at + 1) % shots.length));
+    prev.addEventListener('click', () => show(at - 1));
   }
   // γ's valuation: the two cost lists. [item, how it adds up, amount]
   const COSTS = [
